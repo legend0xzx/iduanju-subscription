@@ -508,7 +508,7 @@
   {
    "id": "com.idj.stripchat_asia",
    "name": "Stripchat亚洲直播",
-   "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/stripchat_asia.idjplugin",
+   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/fixed/com.idj.stripchat_asia.idjplugin",
    "type": "live",
    "adult": true,
    "version": "1.0.0",
@@ -571,7 +571,7 @@
   {
    "id": "com.eric.idj.footballlive",
    "name": "足球直播",
-   "manifest": "https://raw.githubusercontent.com/ericto888/iduanju-sources/main/sources/com.eric.idj.footballlive/manifest.json",
+   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/fixed/com.eric.idj.footballlive.idjplugin",
    "type": "live",
    "adult": false,
    "version": "0.9.32",
@@ -2690,7 +2690,7 @@
   {
    "id": "com.idj.hanime",
    "name": "Hanime.tv",
-   "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hanime.idjplugin",
+   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/fixed/com.idj.hanime.idjplugin",
    "type": "video",
    "adult": true,
    "version": "1.0.0",
@@ -2744,7 +2744,7 @@
   {
    "id": "com.idj.hentaihaven",
    "name": "HentaiHaven",
-   "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hentaihaven.idjplugin",
+   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/fixed/com.idj.hentaihaven.idjplugin",
    "type": "video",
    "adult": true,
    "version": "1.0.0",
@@ -2798,7 +2798,7 @@
   {
    "id": "com.idj.iwara",
    "name": "Iwara",
-   "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/iwara.idjplugin",
+   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/fixed/com.idj.iwara.idjplugin",
    "type": "video",
    "adult": true,
    "version": "1.0.0",
@@ -3302,7 +3302,7 @@
   {
    "id": "com.idj.rule34video",
    "name": "Rule34Video",
-   "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/rule34video.idjplugin",
+   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/fixed/com.idj.rule34video.idjplugin",
    "type": "video",
    "adult": true,
    "version": "1.0.0",
@@ -3509,7 +3509,7 @@
   {
    "id": "com.idj.thumbzilla",
    "name": "Thumbzilla",
-   "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/thumbzilla.idjplugin",
+   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/fixed/com.idj.thumbzilla.idjplugin",
    "type": "video",
    "adult": true,
    "version": "1.0.0",
@@ -3563,7 +3563,7 @@
   {
    "id": "com.idj.tubesafari",
    "name": "TubeSafari",
-   "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/tubesafari.idjplugin",
+   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/fixed/com.idj.tubesafari.idjplugin",
    "type": "video",
    "adult": true,
    "version": "1.0.0",
@@ -3716,7 +3716,7 @@
   {
    "id": "com.zjuhe.video.xo",
    "name": "XO中文大全",
-   "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/zjuhe/com.zjuhe.video.xo.idjplugin",
+   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/fixed/com.zjuhe.video.xo.idjplugin",
    "type": "video",
    "adult": true,
    "version": "1.0.3",
@@ -3932,7 +3932,7 @@
   {
    "id": "com.idj.ixxx",
    "name": "iXXX",
-   "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/ixxx.idjplugin",
+   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/fixed/com.idj.ixxx.idjplugin",
    "type": "video",
    "adult": true,
    "version": "1.0.0",
@@ -5729,7 +5729,7 @@
   {
    "id": "com.idj.rouvideo",
    "name": "肉视频",
-   "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/rouvideo.idjplugin",
+   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/fixed/com.idj.rouvideo.idjplugin",
    "type": "video",
    "adult": true,
    "version": "1.0.0",
