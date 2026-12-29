@@ -592,7 +592,7 @@
    "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/fixed/com.eric.idj.footballlive.idjplugin",
    "type": "live",
    "adult": false,
-   "version": "0.9.32",
+   "version": "0.9.35",
    "description": "足球直播插件：加载提速（JRS 早停+索引缓存）与 mgxl 线路白名单修复。",
    "category": "live",
    "author": "Eric"
