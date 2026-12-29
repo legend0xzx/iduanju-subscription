@@ -1467,5 +1467,50 @@
   "adult": true,
   "version": "1.0.27",
   "description": ""
+ },
+ {
+  "id": "com.idj.ext.motv",
+  "name": "MOTV",
+  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.motv.idjplugin",
+  "type": "video",
+  "adult": true,
+  "version": "1.0.2",
+  "description": "MOTV最强全中文字幕：只收录免登录可看内容（日本有码/无码、动漫、Onlyfan、AI漫剧），HD/欧美/中国等会员内容已过滤。直连失败自动中转。​​‌‌‌​‌​‌‌​​​​​‌​​‌‌‌‌‌​‌‌​​‌​​‌‌​‌‌‌‌‌‌​‌​‌​‌‌​"
+ },
+ {
+  "id": "com.idj.ext.tikporn",
+  "name": "Tik.Porn",
+  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.tikporn.idjplugin",
+  "type": "video",
+  "adult": true,
+  "version": "1.0.0",
+  "description": "Tik.Porn竖屏短视频（实验版）：推荐/亚洲/业余/熟女等分类+搜索，免登录；本站CF验证较强，直连失败自动中转。​​​​​‌‌​‌‌‌​‌​​​​‌​‌​​​‌‌‌​​‌‌‌​‌​‌‌‌​​​​​‌​‌​‌‌"
+ },
+ {
+  "id": "com.idj.ext.renren",
+  "name": "人人视频",
+  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.renren.idjplugin",
+  "type": "video",
+  "adult": false,
+  "version": "1.0.1",
+  "description": "人人视频：电影/美剧/韩剧/日剧/英剧/泰剧热播榜、热搜/飙升/经典榜，游客标清在线播放。​​‌‌​‌‌‌​​​‌​​​​​‌​​​​‌‌​‌​‌‌‌​​​​‌​‌‌‌‌‌‌‌​‌​‌‌"
+ },
+ {
+  "id": "com.idj.ext.wbbb",
+  "name": "歪比巴卜",
+  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.wbbb.idjplugin",
+  "type": "video",
+  "adult": false,
+  "version": "1.0.2",
+  "description": "歪比巴卜影视（wbbb1.com）：剧集/电影/动漫/综艺/今日更新，多线路选集直连播放，免登录。‌‌​​​​‌​​​​​‌​‌​​​‌‌‌‌​‌​​‌​​‌‌​​​​​​​​​‌‌​​‌​‌​"
+ },
+ {
+  "id": "com.idj.ext.xieyuzx",
+  "name": "泄欲中心",
+  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.xieyuzx.idjplugin",
+  "type": "video",
+  "adult": true,
+  "version": "1.0.3",
+  "description": "泄欲中心：国产/主播/日本/中文字幕/熟女/精品传媒等分类，搜索直连播放，免登录，含成人内容，请确认已满18岁。‌​‌‌‌‌‌‌‌‌‌​​‌​‌​‌​​​‌​‌​​​‌​​​‌‌​​​‌​​​‌‌​​​‌‌​"
  }
 ]
