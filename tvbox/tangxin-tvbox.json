@@ -1,0 +1,27 @@
+{
+  "sites": [
+    {
+      "key": "tangxin",
+      "name": "糖心Vlog",
+      "type": 3,
+      "api": "./tangxin-tvbox.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1
+    }
+  ],
+  "parses": [],
+  "lives": [],
+  "rules": [
+    {
+      "name": "糖心HLS",
+      "hosts": [
+        "5gcdn.xyz"
+      ],
+      "regex": [
+        "\\.m3u8"
+      ]
+    }
+  ]
+}
