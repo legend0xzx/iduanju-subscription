@@ -3278,15 +3278,6 @@
   "description": "短剧大全影视源（djdq.org）"
  },
  {
-  "id": "com.hpp.djw123",
-  "name": "短剧网123",
-  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.djw123.idjplugin",
-  "type": "video",
-  "adult": false,
-  "version": "1.0.3",
-  "description": "短剧网123 免费短剧源（djw123.com）"
- },
- {
   "id": "com.hpp.dpw",
   "name": "66大片网",
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.dpw.idjplugin",
@@ -3323,15 +3314,6 @@
   "description": "发果：短劇 maccms 網頁站源"
  },
  {
-  "id": "com.hpp.fanguo",
-  "name": "飯果",
-  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.fanguo.idjplugin",
-  "type": "video",
-  "adult": false,
-  "version": "1.0.3",
-  "description": "飯果（西飯）短劇：標籤目錄、搜尋、分集與播放"
- },
- {
   "id": "com.hpp.fhapi",
   "name": "番号资源站",
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.fhapi.idjplugin",
@@ -3359,15 +3341,6 @@
   "description": "hdmoli：电影、剧集、动画分类、搜索、详情与播放解析。"
  },
  {
-  "id": "com.hpp.heguo",
-  "name": "河果",
-  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.heguo.idjplugin",
-  "type": "video",
-  "adult": false,
-  "version": "1.0.3",
-  "description": "河果短劇：Next.js 頁面資料目錄、詳情與分集"
- },
- {
   "id": "com.hpp.hhkan",
   "name": "好好看",
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.hhkan.idjplugin",
@@ -3384,24 +3357,6 @@
   "adult": true,
   "version": "1.0.3",
   "description": "玩偶姐姐：分类、搜索、详情与 XOR 解密播放。"
- },
- {
-  "id": "com.hpp.hlws",
-  "name": "51黑料",
-  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.hlws.idjplugin",
-  "type": "video",
-  "adult": true,
-  "version": "1.0.3",
-  "description": "51黑料网（51hlws.com）：首页分区、十四分类分页、搜索、详情与 HLS 直连；封面自动切到明文图源。"
- },
- {
-  "id": "com.hpp.huaguo",
-  "name": "花果",
-  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.huaguo.idjplugin",
-  "type": "video",
-  "adult": false,
-  "version": "1.0.3",
-  "description": "花果：短劇 maccms 網頁站源"
  },
  {
   "id": "com.hpp.j18",
@@ -3449,15 +3404,6 @@
   "description": "Manko（manko.fun）：分区、分类/类型目录、标题搜索、详情与 HLS 播放。"
  },
  {
-  "id": "com.hpp.maoguo",
-  "name": "貓果",
-  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.maoguo.idjplugin",
-  "type": "video",
-  "adult": false,
-  "version": "1.0.3",
-  "description": "貓果短劇（七猫）：目錄、搜尋、分集與播放"
- },
- {
   "id": "com.hpp.mfdmgw",
   "name": "免费动漫",
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.mfdmgw.idjplugin",
@@ -3476,15 +3422,6 @@
   "description": "KKAV 动态入口，保留旧 API 兼容并适配公开静态首页、分类分页和详情。静态作品使用独立 ID，不覆盖旧记录；静态播放和封面尚未适配。"
  },
  {
-  "id": "com.hpp.piguo",
-  "name": "皮果",
-  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.piguo.idjplugin",
-  "type": "video",
-  "adult": false,
-  "version": "1.0.3",
-  "description": "皮果：短劇 maccms 網頁站源"
- },
- {
   "id": "com.hpp.pornlulu",
   "name": "撸撸视频 Pornlulu",
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.pornlulu.idjplugin",
@@ -3499,7 +3436,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.porny.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "91Porny / 九色（91porny.com）：14 个榜单分类、搜索、详情与 HLS 播放。"
  },
  {
@@ -3548,15 +3485,6 @@
   "description": "vivyTV（vivyv.com）单文件数据源：动漫站，数据来自 cycani.org 的 JSON 接口（要带 X-App-Name / X-App-Version / X-Time-Zone 三个头）。首页给最近更新、今日更新、TV番组榜、剧场版与四个题材分区；分类分番剧（全部 + 11 个题材标签）、剧场版、新番表（周一到周日）、排行榜（TV番组 / 剧场番组）四栏；搜索走 /api/videos/search，详情来自 /api/videos/{id} 与分集接口，长番每页 50 集并用 listEpisodes 续读；播放地址先从 vivyv.com/cyc-token 取 JWT，再调 /api/v2/sections/{id}/play-url 换 *.cycstream.com 的 MP4 直链（约 5 小时有效，带 expires 参数，宿主会按 expiresAt 重新解析）；封面走百度图床直链；无需登录，播放不带请求头。取流接口若返回 401 会自动换新令牌重试一次。"
  },
  {
-  "id": "com.hpp.wangguo",
-  "name": "网果",
-  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.wangguo.idjplugin",
-  "type": "video",
-  "adult": false,
-  "version": "1.0.3",
-  "description": "网果：短劇 maccms 網頁站源"
- },
- {
   "id": "com.hpp.wuguo",
   "name": "伍果",
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.wuguo.idjplugin",
@@ -3582,15 +3510,6 @@
   "adult": false,
   "version": "1.0.3",
   "description": "小红影视：DS 列表接口、详情多线路与 AES 播放解析。"
- },
- {
-  "id": "com.hpp.xingguo",
-  "name": "星果",
-  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.xingguo.idjplugin",
-  "type": "video",
-  "adult": false,
-  "version": "1.0.3",
-  "description": "星果短劇：標誌資源目錄、搜尋、章節列表與播放"
  },
  {
   "id": "com.hpp.xx9",

@@ -2263,15 +2263,6 @@
    "description": ""
   },
   {
-   "id": "com.hpp.hlws",
-   "name": "51黑料",
-   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.hlws.idjplugin",
-   "type": "video",
-   "adult": true,
-   "version": "1.0.3",
-   "description": "51黑料网（51hlws.com）：首页分区、十四分类分页、搜索、详情与 HLS 直连；封面自动切到明文图源。"
-  },
-  {
    "id": "com.idj.cg.57chigua",
    "name": "57吃瓜",
    "manifest": "https://cdn.jsdelivr.net/gh/9889680-pixel/iduanju-plugins@main/hamo-hawk/57chigua.idjplugin?v=1.0.1",
@@ -2493,7 +2484,7 @@
    "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.porny.idjplugin",
    "type": "video",
    "adult": true,
-   "version": "1.0.3",
+   "version": "1.0.4",
    "description": "91Porny / 九色（91porny.com）：14 个榜单分类、搜索、详情与 HLS 播放。"
   },
   {
@@ -6763,15 +6754,6 @@
    "description": ""
   },
   {
-   "id": "com.hpp.xingguo",
-   "name": "星果",
-   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.xingguo.idjplugin",
-   "type": "video",
-   "adult": false,
-   "version": "1.0.3",
-   "description": "星果短劇：標誌資源目錄、搜尋、章節列表與播放"
-  },
-  {
    "id": "com.idj.hope.idj-ffv1",
    "name": "星空中文影院",
    "manifest": "https://cdn.jsdelivr.net/gh/9889680-pixel/iduanju-plugins@main/hamo-hawk/com.idj.hope.idj-ffv1.idjplugin?v=1.0.468",
@@ -7166,15 +7148,6 @@
    "adult": true,
    "version": "1.0.24",
    "description": ""
-  },
-  {
-   "id": "com.hpp.heguo",
-   "name": "河果",
-   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.heguo.idjplugin",
-   "type": "video",
-   "adult": false,
-   "version": "1.0.3",
-   "description": "河果短劇：Next.js 頁面資料目錄、詳情與分集"
   },
   {
    "id": "com.idj.ext.hmav",
@@ -7694,15 +7667,6 @@
    "description": "番号资源站（fhapi9.com）：苹果CMS 采集接口直连 /api.php/provide/vod/，24 万条、32 个扁平分类。列表与详情都走 JSON 接口，不用解析页面；播放地址是 *.fhv2026.com 上的直连 HLS（清单 METHOD=NONE，明文 TS，无需请求头）。站里挂着的空目录按接口返回的条数自动剔除，不写死分类名。"
   },
   {
-   "id": "com.hpp.piguo",
-   "name": "皮果",
-   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.piguo.idjplugin",
-   "type": "video",
-   "adult": false,
-   "version": "1.0.3",
-   "description": "皮果：短劇 maccms 網頁站源"
-  },
-  {
    "id": "com.idj.ext.livehub",
    "name": "直播聚合",
    "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.livehub.idjplugin",
@@ -7811,15 +7775,6 @@
    "adult": true,
    "version": "1.0.21",
    "description": ""
-  },
-  {
-   "id": "com.hpp.djw123",
-   "name": "短剧网123",
-   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.djw123.idjplugin",
-   "type": "video",
-   "adult": false,
-   "version": "1.0.3",
-   "description": "短剧网123 免费短剧源（djw123.com）"
   },
   {
    "id": "com.idj.ext.jinguoduanju",
@@ -8074,15 +8029,6 @@
    "description": ""
   },
   {
-   "id": "com.hpp.wangguo",
-   "name": "网果",
-   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.wangguo.idjplugin",
-   "type": "video",
-   "adult": false,
-   "version": "1.0.3",
-   "description": "网果：短劇 maccms 網頁站源"
-  },
-  {
    "id": "com.idj.ncat",
    "name": "网飞猫",
    "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ncat.idjplugin",
@@ -8189,15 +8135,6 @@
    "adult": false,
    "version": "1.0.5",
    "description": ""
-  },
-  {
-   "id": "com.hpp.huaguo",
-   "name": "花果",
-   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.huaguo.idjplugin",
-   "type": "video",
-   "adult": false,
-   "version": "1.0.3",
-   "description": "花果：短劇 maccms 網頁站源"
   },
   {
    "id": "com.idj.hope.huadu",
@@ -8369,15 +8306,6 @@
    "adult": false,
    "version": "1.0.5",
    "description": ""
-  },
-  {
-   "id": "com.hpp.maoguo",
-   "name": "貓果",
-   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.maoguo.idjplugin",
-   "type": "video",
-   "adult": false,
-   "version": "1.0.3",
-   "description": "貓果短劇（七猫）：目錄、搜尋、分集與播放"
   },
   {
    "id": "com.idj.ext.chaoduan",
@@ -8585,15 +8513,6 @@
    "adult": false,
    "version": "1.0.463",
    "description": ""
-  },
-  {
-   "id": "com.hpp.fanguo",
-   "name": "飯果",
-   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.fanguo.idjplugin",
-   "type": "video",
-   "adult": false,
-   "version": "1.0.3",
-   "description": "飯果（西飯）短劇：標籤目錄、搜尋、分集與播放"
   },
   {
    "id": "com.idj.rthk",
