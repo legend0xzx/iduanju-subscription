@@ -3555,5 +3555,14 @@
   "adult": true,
   "version": "1.0.3",
   "description": "155资源站采集接口单文件数据源：首页分区、24 个栏目、关键词搜索、详情与 m3u8 直连播放；19 万条片库，分发域名互为镜像，取流探不通自动换线。"
+ },
+ {
+  "id": "com.avple.videosource",
+  "name": "AVPLE",
+  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.avple.videosource.idjplugin",
+  "type": "video",
+  "adult": true,
+  "version": "1.0.0",
+  "description": "AVPLE（avple.tv）i短剧版：首页、24个频道、搜索、详情、HLS播放。站点有Cloudflare验证，首次打开可能需在App内过验证。（由HGhubX源转换）"
  }
 ]
