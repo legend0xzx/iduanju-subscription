@@ -2268,7 +2268,7 @@
    "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.hlws.idjplugin",
    "type": "video",
    "adult": true,
-   "version": "1.0.0",
+   "version": "1.0.1",
    "description": "51黑料网（51hlws.com）：首页分区、十四分类分页、搜索、详情与 HLS 直连；封面自动切到明文图源。"
   },
   {
@@ -3798,7 +3798,7 @@
    "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.manko.idjplugin",
    "type": "video",
    "adult": true,
-   "version": "1.0.0",
+   "version": "1.0.1",
    "description": "Manko（manko.fun）：分区、分类/类型目录、标题搜索、详情与 HLS 播放。"
   },
   {
@@ -5751,7 +5751,7 @@
    "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.wwgz.idjplugin",
    "type": "video",
    "adult": false,
-   "version": "1.0.0",
+   "version": "1.0.1",
    "description": "农民影视：分类、搜索、多线路详情与 nmvod 播放解析。"
   },
   {
