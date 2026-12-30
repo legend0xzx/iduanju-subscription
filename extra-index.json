@@ -3418,8 +3418,8 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.hpp.mwxk62.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.3",
-  "description": "KKAV 动态入口，保留旧 API 兼容并适配公开静态首页、分类分页和详情。静态作品使用独立 ID，不覆盖旧记录；静态播放和封面尚未适配。"
+  "version": "1.0.4",
+  "description": "KKAV 动态入口，保留旧 API 兼容并适配公开静态首页、分类分页、详情、封面与播放。"
  },
  {
   "id": "com.hpp.pornlulu",
