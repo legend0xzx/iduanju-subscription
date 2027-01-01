@@ -68,7 +68,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.xiaohuangshu.idjplugin",
   "type": "novel",
   "adult": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n小黄书（xchina.co 成人小说）：最新更新/长篇/短篇/有声/经典/改编短剧及标签分类，搜索、目录、正文阅读。​​​​‌​​​‌‌​‌​‌‌​​‌​‌​​‌‌​‌​​​​​​​​‌​​‌​‌​‌‌​‌‌‌​"
  },
  {
@@ -122,7 +122,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.taozi.bbqqgg.idjplugin",
   "type": "novel",
   "adult": true,
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "笔趣阁成人版：17 分类成人小说，热门/最新/完本/免费及都市同人等分类，搜索、目录、正文阅读。‌‌​​​​‌‌‌‌‌​​​‌​‌​‌​​​‌‌‌‌​​​​‌‌‌‌​​‌‌‌​‌​‌‌‌‌​‌"
  },
  {
@@ -221,7 +221,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.lvguo.idjplugin",
   "type": "shortdrama",
   "adult": true,
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】‌‌‌​‌‌‌‌‌​‌‌‌​​‌‌‌​​​‌‌‌‌​​​‌​​‌​‌‌​​​‌​‌​​​‌‌​​"
  },
  {
@@ -257,7 +257,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.iduanju.huangguo.idjplugin",
   "type": "shortdrama",
   "adult": true,
-  "version": "1.1.33",
+  "version": "1.1.34",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n黄果 AI 短剧：AI 站 + 视频站 + App 源三路子源，含成人内容，请确认已满 18 岁‌​​​​‌​​‌​‌‌‌‌‌​‌​​‌​‌​​​‌​‌​​​‌​​​‌​‌‌‌​‌​‌‌​​‌"
  },
  {
@@ -275,7 +275,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.duozhushou.idjplugin",
   "type": "tool",
   "adult": false,
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "多多订阅助手：查自己的档位、状态、剩余积分、设备数与24h IP数，三档说明、公告与TG频道，无需填写token。‌​‌​‌​‌‌‌‌‌‌‌​​​​​‌​​‌‌‌‌‌‌‌‌‌‌​​​​‌‌‌​​​​​‌‌‌​​"
  },
  {
@@ -554,8 +554,8 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.bundled.91duanju.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.35",
-  "description": ""
+  "version": "1.0.36",
+  "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n91短剧：成人短剧/漫剧/真人剧等，最新/最热/高分横幅卡片，封面解密。‌​‌​​‌‌‌​‌​‌​​​‌‌‌​‌‌​​​​​​​​‌‌​​‌​​‌‌​‌‌‌‌​‌​​‌"
  },
  {
   "id": "com.idj.ext.kanqiu9580",
@@ -563,7 +563,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.kanqiu9580.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "9580看球网（9580.cc）：足球/篮球直播。热门/足球/篮球三分类，一场比赛一部作品，直播线路为选集。播放报403请关代理或节点切大陆直连。​​​​​‌​​​‌​‌‌​​​‌​​‌‌​​​‌​​‌‌​‌​‌‌‌‌‌‌​‌‌‌‌‌‌‌​‌"
  },
  {
@@ -572,7 +572,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.tang98.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "98堂[原色花堂]在线视频：国产自拍/日韩无码/中文字幕/日韩有码/剧情三级/欧美风情/卡通动漫 7 分类，免登录在线播放。‌‌​‌‌​‌​‌​‌​​‌‌‌‌‌‌​​​​‌‌‌​​‌‌​‌‌​‌​‌‌‌‌‌​‌​​‌​‌"
  },
  {
@@ -721,11 +721,11 @@
  },
  {
   "id": "com.idj.ext.avple",
-  "name": "Avple",
+  "name": "AVPLE",
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.avple.idjplugin",
   "type": "video",
-  "adult": false,
-  "version": "1.0.3",
+  "adult": true,
+  "version": "1.0.5",
   "description": "Avple（avple.tv）：今日/本週/本月熱門榜，關鍵詞搜索翻頁；播放走 cdnedge 鏡像 HLS。站點有 Cloudflare 驗證，首次打開可能需在 App 內過驗證。​‌‌‌​​​‌​‌‌‌‌‌‌‌​​‌‌​‌​‌​​‌‌​‌​​‌‌‌‌‌‌‌‌‌​​‌‌‌‌​\n\n疾风VPN · @jifengvpnchat"
  },
  {
@@ -806,7 +806,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.getav.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "GetAV：14 分类 JAV 索引，横幅推荐、分类分页、搜索，HLS 播放。​‌​​‌​‌​​​​​​​​‌‌​‌‌​‌​‌‌​​​‌​​​​​‌‌‌‌‌‌‌​​​‌​‌‌"
  },
  {
@@ -815,7 +815,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.hduanju.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "H-短剧：AI短剧及情色自拍/无码推荐/AV明星/国产精品/探花/日本无码等24分类，搜索与在线播放。‌​‌‌‌‌​​​​​‌​‌‌​‌‌​‌‌​​​‌‌​‌​‌‌‌​‌‌​‌‌​​​​​​‌​‌‌"
  },
  {
@@ -860,7 +860,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.javrank.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "JAVRank：JavRanking 权威榜单，本周热播/JavDB TOP250/无码/FC2/欧美等，在线正片（JavPlayer）+高清预告试看。​​​​​​‌‌​‌​‌​​‌​‌‌​‌‌‌​‌‌‌​​‌​‌​​​‌‌​​‌​‌‌‌​​​‌‌"
  },
  {
@@ -923,7 +923,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.motv.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.2",
+  "version": "1.0.4",
   "description": "MOTV最强全中文字幕：只收录免登录可看内容（日本有码/无码、动漫、Onlyfan、AI漫剧），HD/欧美/中国等会员内容已过滤。直连失败自动中转。​​‌‌‌​‌​‌‌​​​​​‌​​‌‌‌‌‌​‌‌​​‌​​‌‌​‌‌‌‌‌‌​‌​‌​‌‌​"
  },
  {
@@ -1139,7 +1139,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.tikporn.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Tik.Porn竖屏短视频（实验版）：推荐/亚洲/业余/熟女等分类+搜索，免登录；本站CF验证较强，直连失败自动中转。​​​​​‌‌​‌‌‌​‌​​​​‌​‌​​​‌‌‌​​‌‌‌​‌​‌‌‌​​​​​‌​‌​‌‌"
  },
  {
@@ -1193,7 +1193,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.pektino.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Twitter视频：X(Twitter) 视频排名站，每日/每周/每月/总榜/飙升/宝藏/随机+分类，在线正片（X 直链，大陆需代理）。​​​​‌‌‌‌‌​‌​​‌​‌‌​‌‌​​‌‌‌​‌​​​​‌​​​‌‌​‌‌​‌‌​​​​‌"
  },
  {
@@ -1229,7 +1229,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.xmorex.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "XMoreX免费高清AV：FC2PPV最新/正在看/最热/收藏/最长，片商SIRO/LUXU/GANA，分类中文显示，免登录在线播放。‌​​‌​‌‌‌‌​‌‌​​​​​‌​​​‌​‌‌​‌‌‌‌​​​​‌‌​‌​​‌‌​​‌‌​‌"
  },
  {
@@ -1265,7 +1265,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.xszav.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "XSZAV免费高清AV：日本AV/无码流出/无码影片/素人/中国AV/韩国AV/欧美AV/动漫AV，免登录在线播放。‌‌​​‌​‌‌‌​​​​​‌‌‌​​‌‌‌​‌​‌​​‌‌‌​‌‌‌‌‌​​​‌‌​‌​​​​"
  },
  {
@@ -1337,7 +1337,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.youtube.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.13",
+  "version": "1.0.14",
   "description": "YouTube（尊享实验版）：热门/音乐/游戏/新闻/体育/电影/短剧/直播等分类+搜索，多画质有声线（流畅/480p-1080p/1440p+/4K/8K VP9）在线播放（大陆需代理，部分视频可能取流失败）。​‌‌​​‌‌‌​​​​‌‌​​​​‌‌‌​​‌‌‌​‌​​‌​​​​​​​‌‌‌‌‌‌​​​‌"
  },
  {
@@ -1351,11 +1351,11 @@
  },
  {
   "id": "com.idj.zip0",
-  "name": "ZIP0影视",
+  "name": "ZIP0",
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.zip0.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "ZIP0（zip0.com）公开影视聚合：电影/短剧/电视剧/综艺/纪录片/体育 6 分类，站内 10 源聚合、多线路选集，列表每次打开实时拉取天天更新（v1.0.1，详情线路名带 v1.0.1 才是新版；播放内核保持自动）"
  },
  {
@@ -1454,7 +1454,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.xhamster.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "xHamster：推荐/最新/最佳/高清/4K及亚洲/日本/素人/人妻等16分类，搜索与高清在线播放。‌‌‌​​​‌​​‌‌​​‌​​​‌‌​​​‌​​​​​​​‌​​​​​​‌‌​​‌‌​‌‌‌‌"
  },
  {
@@ -1553,7 +1553,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.renren.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "人人视频：电影/美剧/韩剧/日剧/英剧/泰剧热播榜、热搜/飙升/经典榜，游客标清在线播放。​​‌‌​‌‌‌​​​‌​​​​​‌​​​​‌‌​‌​‌‌‌​​​​‌​‌‌‌‌‌‌‌​‌​‌‌"
  },
  {
@@ -1562,7 +1562,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.renqitouqing.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n人妻偷情：31 分类成人视频，横幅推荐、分类分页、搜索，HLS 播放。‌‌​​‌​​‌‌​‌​‌​​​​‌​​‌‌​‌‌​‌‌​​‌​​‌​‌​​​​​​‌‌‌​‌‌"
  },
  {
@@ -1589,7 +1589,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.yangshengbtv.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n养生BTV：北京BTV养生堂、我是大医生、生命缘、暖暖的味道等12栏目，横幅推荐、分类分页、搜索，MP4播放。‌​​​‌​‌​‌‌​​‌‌​​‌‌‌‌‌‌​​​​‌‌​​​​​‌‌‌​​‌‌‌​‌‌​‌​​"
  },
  {
@@ -1661,7 +1661,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.gulugulu.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "咕噜咕噜：短剧/电视剧/电影/综艺/动漫/直播6分类，搜索，详情多线路选集在线播放。‌​‌‌‌​​‌​​‌‌​‌‌‌‌‌​​​‌​‌‌​‌‌​‌‌​​‌‌‌‌‌‌​​‌​‌‌‌​‌"
  },
  {
@@ -1670,7 +1670,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.bundled.kafeizhibo.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.23",
+  "version": "1.0.24",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n体育赛事直播+录像回放（足球/篮球/NBA），直播与录像都是一条信号一条线路（原声线路调到末位，直播在前），录像含 NBA 分类‌​​​‌​​​‌‌‌​‌‌‌‌​‌‌‌‌​​‌​​​​​​‌​‌​​​‌‌‌​​​​‌‌‌‌‌"
  },
  {
@@ -1724,7 +1724,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.guochanjuhe.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n国产聚合：32个国产平台分类（麻豆传媒/91制片厂/天美传媒/糖心Vlog/蜜桃传媒/精东影业/星空传媒/皇家华人/杏吧原创/海角社区/成人头条/乌鸦传媒/mini传媒/大象传媒/91视频/性视界/兔子先生/玩偶姐姐/果冻传媒/葫芦影业/SA传媒/扣扣传媒/爱豆传媒/香蕉传媒/红斯灯影像/乌托邦传媒/爱神传媒/抖阴视频/SWAG/黑料不打烊/51吃瓜/其他传媒），点进平台全是该平台旗下视频，多源合并去重，带搜索/详情/相关/双线路播放，已过滤换脸/未成年/强奸/乱伦/偷拍。含成人内容，请确认已满18岁​​‌‌​​‌‌‌‌‌‌​​‌‌​​‌‌‌​‌‌‌‌​​‌​‌‌​​‌‌‌​‌​​‌​​‌‌​‌"
  },
  {
@@ -1760,7 +1760,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.duoduodj.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "多多短剧：全部最新/独家原创/博主专区/会员专区/魔改短剧/AI漫剧/真人短剧/厂牌专区/黑料吃瓜9分类，搜索，免费集在线播放。‌​‌‌​‌​​​​‌​​‌​‌​​​‌‌​​​‌​‌​​‌​‌‌​​‌​‌‌​​​‌‌‌​​​"
  },
  {
@@ -1868,8 +1868,8 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.bundled.qiyoushe.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.16",
-  "description": ""
+  "version": "1.0.17",
+  "description": "妻友社（视频站）：最新/推荐/国产/换妻原创/乱伦/AV/AI漫剧/传媒/网黄/动漫/欧美/重口/禁片 13 个分类，关键词搜索；自建中转调站方接口，封面宿主端解密。‌‌‌​​‌‌‌​​​​‌‌‌​​‌​‌‌​​​‌​‌‌‌​​​‌​​​​‌‌‌​​​​​‌‌‌"
  },
  {
   "id": "com.idj.yulequan",
@@ -1895,7 +1895,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.xiaolu4k.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "小鹿4K：短剧/电视剧/电影/动漫/综艺5分类，搜索，详情多线路选集在线播放。​‌​‌‌‌​‌​​‌​‌‌‌​​‌‌​​‌‌‌‌‌​‌​‌‌​‌​‌​​​‌‌​​​‌‌‌‌​"
  },
  {
@@ -1904,7 +1904,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.xchinavideo.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n小黄书视频（xchina.co）：最新/日本AV/国产/电影/AI/中字/破解/无码流出/竖屏 10 分类，搜索，HLS 播放。‌‌​​‌‌​‌‌‌‌‌‌​‌​​‌‌​​​‌‌‌​‌‌‌‌​​‌​‌​​‌​‌​​‌​​‌‌‌"
  },
  {
@@ -1958,7 +1958,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.xuniangge.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n徐娘阁：11 分类成人视频，横幅推荐、分类分页、搜索，HLS 播放。​​​​​‌‌‌‌‌‌​​​‌‌‌​​​​‌​‌​​‌‌​‌​​​‌​‌‌​‌‌​‌​​‌​‌‌"
  },
  {
@@ -2039,7 +2039,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.iduanju.video.thdh.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.18",
+  "version": "1.0.19",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n探花视频（thdh.cc 系）：详情页会员拦截后改由列表封面目录派生播放，热榜/今日更新/关键词分类，干净无广告多线路直连​‌​​​​‌​​​‌‌​​‌​‌​​‌​​​​‌​​​​​‌‌‌​‌​‌​‌‌​‌‌‌‌‌‌‌"
  },
  {
@@ -2138,7 +2138,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.mengying.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "梦影资源：成人AI短剧多集更新、成人视频亚洲有码/无码/中文字幕等分类，免登录在线播放。​​​‌​​‌‌​‌​‌​‌​​‌‌‌​‌‌​​​‌‌​‌​​​​​‌​‌‌​​‌‌​​‌‌‌‌"
  },
  {
@@ -2156,7 +2156,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.juzhi4k.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "橘汁视频：短剧/AI短剧/电影/电视剧/动漫/综艺，自建4K与蓝光多线路在线播放。​​​​‌​​​‌​‌‌​​‌‌‌‌​‌​‌​​‌​​‌​​‌​​‌‌‌​‌‌‌‌‌‌‌​‌‌‌"
  },
  {
@@ -2210,7 +2210,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.wbbb.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "歪比巴卜影视（wbbb1.com）：剧集/电影/动漫/综艺/今日更新，多线路选集直连播放，免登录。‌‌​​​​‌​​​​​‌​‌​​​‌‌‌‌​‌​​‌​​‌‌​​​​​​​​​‌‌​​‌​‌​"
  },
  {
@@ -2228,7 +2228,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.shuiguopai.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.1.18",
+  "version": "1.1.19",
   "description": "水果派：推荐/分类两分组，推荐底下推荐影片/最新作品/π编号，分类底下其余题材；只拦未成年相关，其余全放开。‌​‌‌​‌‌​​‌‌‌​​‌‌​‌‌​​​‌‌​​‌​​‌​‌‌​​​‌​​‌‌​‌‌‌‌‌​"
  },
  {
@@ -2237,7 +2237,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.tangyuandj.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "汤圆短剧：5 分类（AI短剧/国产自拍/日本无码/欧美/主播），分类分页、搜索，HLS 播放。‌‌​​‌‌​‌‌​​​​‌‌​‌​​​‌‌‌‌​‌‌‌‌​​‌​​​‌​‌​​‌​‌‌​​‌​"
  },
  {
@@ -2291,7 +2291,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.xieyuzx.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "泄欲中心：国产/主播/日本/中文字幕/熟女/精品传媒等分类，搜索直连播放，免登录，含成人内容，请确认已满18岁。‌​‌‌‌‌‌‌‌‌‌​​‌​‌​‌​​​‌​‌​​​‌​​​‌‌​​​‌​​​‌‌​​​‌‌​"
  },
  {
@@ -2363,7 +2363,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.qingwife.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n清纯人妻：24 分类成人视频，横幅推荐、分类分页、搜索，HLS 播放。​​‌​​‌‌​‌​​​‌​​​‌‌​‌‌​​‌​​‌‌​‌‌‌​‌​​​‌​​‌‌‌​​​‌​"
  },
  {
@@ -2372,7 +2372,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.qingfupo.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n清纯富婆：15 分类成人视频，横幅推荐、分类分页、搜索，HLS 播放。​​‌​​​​​​‌‌​​‌‌‌​​​‌‌‌‌​‌‌‌​​​‌‌‌‌​‌​‌​​​​​​​​‌‌"
  },
  {
@@ -2399,7 +2399,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.shunvhui.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n熟女汇：55 分类成人视频，横幅推荐、分类分页、搜索，HLS 播放。‌‌‌​‌​‌‌​‌‌​‌​‌​​​‌​​​‌‌​‌‌‌‌​​​​​​​‌‌‌‌‌‌​‌‌‌​‌"
  },
  {
@@ -2426,7 +2426,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.aiguo.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.26",
+  "version": "1.0.27",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】​‌​‌‌​​‌​‌​​​‌‌‌​‌‌​‌​‌​​​​​​​​‌‌​​‌​​‌‌​​‌​‌‌​‌"
  },
  {
@@ -2462,7 +2462,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.piandi4k.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "片帝4K：最近更新/电视剧/电影/动漫/综艺/短剧/榜单，搜索，详情多线路选集，4K线路优先。站点按地区封锁境外网络，需大陆直连。​‌​​​‌‌‌​‌‌‌‌‌‌​‌​‌‌‌​​‌​‌‌‌‌​‌‌‌‌​​​‌‌‌​​‌‌‌‌​​"
  },
  {
@@ -2489,7 +2489,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.niuniu.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.10",
+  "version": "1.0.11",
   "description": "牛牛视频：短剧/AI短剧/电影/剧集/综艺/动漫/热舞/传媒/吃瓜/福利/午夜/滴滴/嗒嗒13分类，搜索与多线路在线播放。‌‌‌​‌​​​​‌​‌​‌​‌​​‌​​‌​‌‌​‌‌‌‌‌​‌​​‌‌‌‌‌‌‌‌‌​​​‌"
  },
  {
@@ -2498,7 +2498,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/tv.dbku.plugin.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "独播库 dbku.tv · 电影/连续剧/综艺/动漫分类分页 · 在线搜索​​‌‌‌​​‌​​‌‌​‌​​‌‌​​‌​‌​​​‌‌‌​‌‌‌‌‌‌​‌‌‌​​​‌‌‌​‌"
  },
  {
@@ -2525,7 +2525,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.guaziys.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "瓜子影视：短剧/AI漫剧/电影/连续剧/综艺/动漫等10分类，搜索，详情选集，APP接口现签高清直链。‌‌‌​‌‌‌​‌​‌‌​​‌​​‌​​‌‌‌​‌​​​​‌​‌‌​​​‌​‌‌​​‌​​​‌​"
  },
  {
@@ -2534,7 +2534,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.livehub.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.4",
+  "version": "1.0.6",
   "description": "直播聚合：虎牙 + B站直播一处看，热门/游戏分类、主播搜索，HLS 直播流播放。​​​‌​‌‌​‌​‌‌​‌‌‌‌​​​‌​‌​​​‌​​‌‌‌​‌​‌​​​​‌​‌​‌‌‌​\n\n疾风VPN · @jifengvpnchat"
  },
  {
@@ -2563,7 +2563,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.kanke.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "看客：短剧/电视剧/电影/综艺/动漫/海外剧/4K/少儿8分类，搜索，详情多线路选集在线播放。​​​​​‌​​​​​​​​​​​​‌‌​​​‌‌‌​‌​​‌‌‌‌‌‌‌​‌‌​​‌‌‌​‌‌"
  },
  {
@@ -2680,7 +2680,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.jingxiange.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n精仙阁：11 分类成人视频，横幅推荐、分类分页、搜索，HLS 直播流播放。‌‌​​‌​​​​‌‌‌​‌​​‌​‌‌​‌‌​​​​‌​​‌‌​​‌‌‌‌‌​​​‌​‌‌​‌"
  },
  {
@@ -2734,7 +2734,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.txdrama.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "糖心短剧：AI短剧、AI漫剧、都市/古装/末世题材与糖心18+，免登录在线播放。​‌​‌‌​‌‌‌​​​​​‌​​‌‌‌​​​‌​​​‌​‌‌‌‌‌‌‌​‌​​‌​​‌​​‌​"
  },
  {
@@ -2743,7 +2743,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.tangdou.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n糖豆广场舞：热门推荐、分解教学、步子舞、民族舞、流行舞、健身操、零基础，横幅推荐、分类分页、搜索，720P MP4播放。‌‌‌‌​​‌‌‌​‌​​‌​​​‌‌‌​​‌‌‌​​‌​​‌​​‌‌​​‌​​​‌​‌​​​​"
  },
  {
@@ -2761,7 +2761,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.honglou.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "红楼资源：37 分类成人视频，横幅推荐、分类分页，HLS 播放。‌​​‌​‌‌​‌​​‌​‌‌​‌​​​‌‌​‌​‌‌​‌‌​​​‌​‌‌‌‌‌​‌​‌​‌​‌"
  },
  {
@@ -2770,7 +2770,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.hongdoudj.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】‌​‌​‌​‌​​​​‌​‌‌​​‌‌​‌‌‌‌‌‌‌​​​​​‌‌​​‌​​​‌‌​​‌​​‌"
  },
  {
@@ -2878,7 +2878,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.lunmu.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "蓝莓短剧：AI短剧/剧情/国产传媒/主播/黑料/明星换脸，分类从首页抓，带搜索/详情/多集播放，免登录在线播放。‌​‌‌‌​‌‌‌‌‌‌‌‌‌​​‌​‌​‌‌‌​​​‌‌​​‌‌‌‌​​‌‌​‌‌‌‌‌‌​‌"
  },
  {
@@ -2959,7 +2959,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.jinpaiys.idjplugin",
   "type": "video",
   "adult": false,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "金牌影视：短剧·最新/最热/高分、电影、电视剧、综艺、动漫，搜索，详情选集，三档清晰度在线播放。​​‌‌​‌‌​‌​​​​​‌​​​‌‌​‌​‌​‌​‌​​‌​‌​‌‌‌​​​​‌​‌‌​‌‌"
  },
  {
@@ -3076,7 +3076,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.bundled.huangguaduanju.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.25",
+  "version": "1.0.26",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n黄瓜短剧：只走官方主站 hgdju.com 现行 JSON API（/api/home、/api/videos、/api/videos/{id}、/api/search、/api/videos/{id}/play?ep={n}），不再走加密 API，不再用 zaka 重托管；封面走站内 share/cover 明文图；播放取 hls.ohjzmm.cn 的 m3u8（分片/key 在 tx.doudou520.online、ts.zhixunkeji.xyz、mts.hhjd.mobi 轮换，带 auth_key 时间戳；streams 带播放页 Referer）。\n\nv1.0.7：按 Eric 思路重写——官方主站直连，删加密 API 与 zaka 封面托管；分类改为本站现行三条线（黄瓜原创/短剧/漫剧）+推荐/最新；旧 slug id 不再可用，新 id 全是数字。‌​‌​‌​​‌‌‌​​‌‌​‌‌​​​​‌​​‌​​‌​​​‌‌‌‌​​‌​‌‌‌‌‌‌‌​​"
  },
  {
@@ -3175,7 +3175,7 @@
   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.nyku.idjplugin",
   "type": "video",
   "adult": true,
-  "version": "1.0.28",
+  "version": "1.0.29",
   "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n只日本中文版 v1.0.26：女优详情提速(热门预热+冷开并行+本地缓存)、热门名单高崎圣子换高桥圣子132部、详情误挂合集清理、灰封面换源、授权域收拢(封面全走中转单域名)、女优头像24392人、49分类含素人/一本道/加勒比/东京热/HEYZO/FC2/VR/4K,横版封面+有码/无码,只拦未成年相关。含成人内容,请确认已满18岁；女优页横幅热门前5、下方单行横滑12个(热门1-12),点全部看所有女优​‌​​​​‌‌​​​​‌‌​‌‌​​​‌​‌‌‌‌‌‌​​‌​​‌‌‌‌‌‌‌​​​​‌​​​"
  },
  {
@@ -3789,5 +3789,50 @@
   "adult": true,
   "version": "1.0.4",
   "description": ""
+ },
+ {
+  "id": "com.idj.ext.18av",
+  "name": "18AV",
+  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.ext.18av.idjplugin",
+  "type": "video",
+  "adult": true,
+  "version": "1.0.20",
+  "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】​‌‌​​‌‌‌‌​‌‌‌‌​​​‌​​‌‌​‌​​​​​‌‌‌‌​‌‌​‌​‌​​‌​​‌​‌"
+ },
+ {
+  "id": "com.idj.bundled.footballlive",
+  "name": "足球直播",
+  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.bundled.footballlive.idjplugin",
+  "type": "live",
+  "adult": false,
+  "version": "1.0.20",
+  "description": "足球直播插件：西西直播线路；加载优化（详情线路缓存、JRS 域名记忆与超时缩短、单来源 12 秒上限、索引缓存延长）。​​​‌‌‌​​​‌​‌‌​​​‌‌‌‌​​‌​‌‌‌‌​​​‌​​‌​‌‌‌​​‌‌‌‌‌‌‌"
+ },
+ {
+  "id": "com.idj.one",
+  "name": "ONE一个",
+  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.one.idjplugin",
+  "type": "video",
+  "adult": true,
+  "version": "1.0.63",
+  "description": "ONE 一个 · 影视/图文/直播合集，含成人内容，请确认已满18岁。‌​‌‌​​‌​‌​​‌​​​‌​‌​​‌​‌​​‌‌​​‌​‌​‌‌​‌​‌‌‌​‌‌‌‌​​"
+ },
+ {
+  "id": "com.idj.bundled.321av",
+  "name": "321AV",
+  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.bundled.321av.idjplugin",
+  "type": "video",
+  "adult": true,
+  "version": "1.0.19",
+  "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n321AV：日本 AV 在线看；最新/热门/有码/无码/中文字幕，搜索，HLS播放。‌‌‌​​‌‌​​​​‌‌​‌​‌​​‌‌‌‌​​​‌​​​​​‌​‌‌‌​‌‌​​‌​​‌​​"
+ },
+ {
+  "id": "com.idj.bundled.avdb",
+  "name": "AVDB",
+  "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/com.idj.bundled.avdb.idjplugin",
+  "type": "video",
+  "adult": true,
+  "version": "1.0.22",
+  "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\nAVDB：123AV 最新/有码/无码/FC2 列表 + GetAV 播放（1080P），123AV 搜索与兜底​​​‌​‌​​​​‌​​​‌‌​​‌‌​‌‌‌​‌​‌‌​‌​​​​‌‌‌​​‌‌​​‌‌‌‌"
  }
 ]
