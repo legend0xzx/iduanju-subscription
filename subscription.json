@@ -2209,6 +2209,15 @@
    "description": "51吃瓜（https://51cg1.com 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.3 才是新版。"
   },
   {
+   "id": "local.minis.idj.cg51",
+   "name": "51吃瓜 · 分类版",
+   "manifest": "https://raw.githubusercontent.com/legend0xzx/iduanju-subscription/main/extra/local.minis.idj.cg51.idjplugin",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.8",
+   "description": "51吃瓜·分类版（Minis 版，成人源）：首页、站点分类、搜索与图文详情，列表带更新日期。已适配 i短剧 1.0.x，线路更新为 igsjvabvv.cc 三镜像+CloudFront，封面/播放域名同步更新。"
+  },
+  {
    "id": "com.idj.51cg",
    "name": "51吃瓜网",
    "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/51cg.idjplugin",
