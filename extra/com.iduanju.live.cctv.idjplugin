@@ -1,0 +1,54 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.iduanju.live.cctv",
+  "name": "央视直播",
+  "version": "1.0.0",
+  "author": {
+   "name": "JieBuDiao"
+  },
+  "type": "live",
+  "adult": false,
+  "minAppVersion": "1.0",
+  "entry": "main.js",
+  "compat": "idj1",
+  "language": [
+   "zh"
+  ],
+  "homeGroup": {
+   "key": "live",
+   "label": "直播"
+  },
+  "description": "央视网官方直播（tv.cctv.com）：CCTV-1~17 + CCTV-4 中文国际（亚/欧/美）共 20 路，免登录；多 CDN 线路（m3u8）自动去重，换台列表给其余频道。CCTV-5/5+/16 在海外有地区限制（接口原话提示）。",
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play"
+  ],
+  "permissions": {
+   "http": [
+    "vdn.live.cntv.cn",
+    "tv.cctv.com"
+   ],
+   "media": [
+    "*.v.kcdnvip.com",
+    "*.v.cdn20.com",
+    "*.kcdnvip.com",
+    "*.cdn20.com"
+   ],
+   "login": false,
+   "storage": false
+  },
+  "settings": [],
+  "integrity": {
+   "files": {
+    "main.js": "sha256-TKDj6TRKw1pfi3JEOw3a+ixgB39PYbEpYGMdzLBBmaw="
+   }
+  }
+ },
+ "files": {
+  "main.js": "// 央视直播 · iDuanJu idj1 直播插件（type: live）v1.0.0\n// 源站：央视网官方直播 tv.cctv.com（CCTV-1~17 + 中文国际 亚/欧/美，共 20 路，免登录）。\n//   频道列表：https://tv.cctv.com/live/ 的 <dt><a href=\"https://tv.cctv.com/live/<slug>/\">名称</a></dt>\n//   播放地址：https://vdn.live.cntv.cn/api2/liveHtml5.do?channel=pw://cctv_p2p_hd<slug>\n//     返回 JS 串 var html5VideoData = '{...}'; —— 里头的 hls_url.hls1..hls6 是各 CDN 的 m3u8，\n//     过滤掉音频（/audio/）和图片（.png）后按顺序当线路；同一 URL 去重。\n//   地区限制：接口 play=0 且 tip_msg=「您所在的地区，暂不支持播放该视频」时（海外看 CCTV-5/5+/16 就是），\n//     原样把 tip_msg 抛给用户，不编造线路。\n// 换台：detail 的 related 给其余 19 路（直播宿主拿 relatedSeries 当换台列表）。\n// 2027-01-04 实测（SG 出口）：20 路里 17 路 play=1 可播（m3u8 200 + ts 分片真视频），\n//   cctv5 / cctv5plus / cctv16 在该出口返回 T7 地区限制。\nconst UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';\nconst API = 'https://vdn.live.cntv.cn/api2/liveHtml5.do';\nconst REFERER = 'https://tv.cctv.com/live/';\n\n// 频道表（顺序 = CCTV 频道号序）。group 是分类分组用。\nconst CHANNELS = [\n  { id: 'cctv1', name: 'CCTV-1 综合', g: 'zh' },\n  { id: 'cctv2', name: 'CCTV-2 财经', g: 'zh' },\n  { id: 'cctv3', name: 'CCTV-3 综艺', g: 'zh' },\n  { id: 'cctv4', name: 'CCTV-4 中文国际（亚）', g: 'gj' },\n  { id: 'cctveurope', name: 'CCTV-4 中文国际（欧）', g: 'gj' },\n  { id: 'cctvamerica', name: 'CCTV-4 中文国际（美）', g: 'gj' },\n  { id: 'cctv5', name: 'CCTV-5 体育', g: 'ty' },\n  { id: 'cctv5plus', name: 'CCTV-5+ 体育赛事', g: 'ty' },\n  { id: 'cctv6', name: 'CCTV-6 电影', g: 'ys' },\n  { id: 'cctv7', name: 'CCTV-7 国防军事', g: 'zh' },\n  { id: 'cctv8', name: 'CCTV-8 电视剧', g: 'ys' },\n  { id: 'cctvjilu', name: 'CCTV-9 纪录', g: 'kj' },\n  { id: 'cctv10', name: 'CCTV-10 科教', g: 'kj' },\n  { id: 'cctv11', name: 'CCTV-11 戏曲', g: 'ys' },\n  { id: 'cctv12', name: 'CCTV-12 社会与法', g: 'zh' },\n  { id: 'cctv13', name: 'CCTV-13 新闻', g: 'zh' },\n  { id: 'cctvchild', name: 'CCTV-14 少儿', g: 'se' },\n  { id: 'cctv15', name: 'CCTV-15 音乐', g: 'ys' },\n  { id: 'cctv16', name: 'CCTV-16 奥林匹克', g: 'ty' },\n  { id: 'cctv17', name: 'CCTV-17 农业农村', g: 'zh' }\n];\nconst CATS = [\n  { id: 'all', name: '全部频道' },\n  { id: 'zh', name: '综合' },\n  { id: 'ty', name: '体育' },\n  { id: 'ys', name: '影视文艺' },\n  { id: 'kj', name: '科教纪录' },\n  { id: 'se', name: '少儿' },\n  { id: 'gj', name: '国际' }\n];\nconst GROUP = '直播';\n\nfunction fail(code, msg) { throw host.error(code, msg); }\nfunction dlog(m) { try { host.log('📝 ' + String(m).slice(0, 400)); } catch (_) {} }\nfunction text(v, max) { return String(v == null ? '' : v).trim().slice(0, max || 200); }\n\nfunction channelOf(id) {\n  const k = text(id, 60);\n  for (let i = 0; i < CHANNELS.length; i++) if (CHANNELS[i].id === k) return CHANNELS[i];\n  return null;\n}\nfunction groupName(gid) {\n  for (let i = 0; i < CATS.length; i++) if (CATS[i].id === gid) return CATS[i].name;\n  return '';\n}\nfunction room(ch) {\n  return {\n    id: ch.id,\n    title: ch.name,\n    cover: '',\n    author: groupName(ch.g),\n    remarks: '直播中',\n    orientation: 'landscape'\n  };\n}\nfunction listOf(catId) {\n  const cid = text(catId, 40);\n  const arr = cid === 'all' || !cid ? CHANNELS : CHANNELS.filter(function (c) { return c.g === cid; });\n  return arr.map(room);\n}\n\n// 接口返回 JS 字符串：var html5VideoData = '{...}';getHtml5VideoData(html5VideoData);\nfunction parseVideoData(raw) {\n  const s = String(raw == null ? '' : raw);\n  const m = /html5VideoData\\s*=\\s*'([\\s\\S]*?)'\\s*;/.exec(s);\n  if (!m) return null;\n  const json = m[1].replace(/\\\\'/g, \"'\").replace(/\\\\\"/g, '\"');\n  try { return JSON.parse(json); } catch (e) { return null; }\n}\n\nasync function fetchInfo(slug) {\n  const url = API + '?channel=pw://cctv_p2p_hd' + slug;\n  let r = null;\n  try {\n    r = await host.http.get(url, {\n      timeout: 12000,\n      headers: { 'User-Agent': UA, Referer: REFERER + slug + '/', Accept: '*/*' }\n    });\n  } catch (e) {\n    const msg = String((e && e.message) || e);\n    if (/timeout|abort|timed out/i.test(msg)) fail('E_TIMEOUT', '央视直播接口超时，请稍后重试');\n    fail('E_HTTP', '央视直播接口请求失败：' + msg);\n  }\n  if (!r || r.status < 200 || r.status >= 300) fail('E_HTTP', '央视直播接口 HTTP ' + ((r && r.status) || '?'));\n  const d = parseVideoData(r.body);\n  if (!d) fail('E_PARSE', '央视直播接口返回无法解析');\n  if (d.ack !== 'yes') fail('E_NOT_FOUND', text(d.tip_msg, 80) || '该频道暂时无法播放');\n  if (String(d.play) === '0') fail('E_NOT_FOUND', text(d.tip_msg, 80) || '该频道当前无法播放');\n  return d;\n}\n\nfunction streamsOf(d) {\n  const out = [];\n  const seen = {};\n  const h = (d && d.hls_url) || {};\n  const keys = Object.keys(h).sort();\n  for (let i = 0; i < keys.length; i++) {\n    const u = text(h[keys[i]], 1000);\n    if (!/^https:\\/\\//i.test(u)) continue;\n    if (u.indexOf('.m3u8') < 0) continue;\n    if (u.indexOf('/audio/') >= 0) continue;\n    if (seen[u]) continue;\n    seen[u] = 1;\n    out.push(u);\n  }\n  return out.map(function (u, i) {\n    return { name: i === 0 ? '高清线路' : (i === 1 ? '备用线路' : '线路' + (i + 1)), url: u };\n  });\n}\n\nexport default {\n  async home() {\n    const categories = CATS.map(function (c) { return { id: c.id, name: c.name, group: GROUP }; });\n    return { categories: categories, items: listOf('all'), hasMore: false };\n  },\n\n  async category({ id } = {}) {\n    return { items: listOf(id), hasMore: false };\n  },\n\n  async search({ keyword } = {}) {\n    const kw = text(keyword, 60).toLowerCase();\n    if (!kw) return { items: [], hasMore: false };\n    const items = CHANNELS.filter(function (c) {\n      return c.name.toLowerCase().indexOf(kw) >= 0 || c.id.indexOf(kw) >= 0;\n    }).map(room);\n    return { items: items, hasMore: false };\n  },\n\n  async detail({ id } = {}) {\n    const ch = channelOf(id);\n    if (!ch) fail('E_NOT_FOUND', '频道不存在，请返回重新选择');\n    const d = await fetchInfo(ch.id);\n    const streams = streamsOf(d);\n    if (!streams.length) fail('E_NOT_FOUND', '该频道暂时没有可用线路');\n    const lines = streams.map(function (s) {\n      return { name: s.name, episodes: [{ id: ch.id, name: '直播中' }] };\n    });\n    const related = CHANNELS.filter(function (c) { return c.id !== ch.id; }).map(room);\n    return {\n      id: ch.id,\n      title: ch.name,\n      cover: '',\n      author: groupName(ch.g),\n      desc: '央视网官方直播 · ' + ch.name,\n      live: true,\n      orientation: 'landscape',\n      lines: lines,\n      related: related\n    };\n  },\n\n  async play({ id, episodeId, line } = {}) {\n    const roomId = text(id, 60);\n    const epId = text(episodeId, 60);\n    if (roomId && epId && roomId !== epId) fail('E_NOT_FOUND', '频道不存在，请返回重新选择');\n    const ch = channelOf(roomId || epId);\n    if (!ch) fail('E_NOT_FOUND', '频道不存在，请返回重新选择');\n    const d = await fetchInfo(ch.id);\n    const streams = streamsOf(d);\n    if (!streams.length) fail('E_NOT_FOUND', '该频道暂时没有可用线路');\n    const wanted = text(line, 40);\n    let chosen = streams[0];\n    if (wanted) {\n      for (let i = 0; i < streams.length; i++) if (streams[i].name === wanted) { chosen = streams[i]; break; }\n    }\n    dlog('play ' + ch.id + ' -> ' + chosen.name + ' ' + chosen.url.slice(0, 90));\n    return {\n      streams: [{\n        name: chosen.name,\n        url: chosen.url,\n        format: 'hls',\n        headers: { 'User-Agent': UA, Referer: REFERER }\n      }]\n    };\n  }\n};\n"
+ }
+}
