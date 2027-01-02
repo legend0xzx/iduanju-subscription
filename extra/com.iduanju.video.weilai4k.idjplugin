@@ -1,0 +1,89 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.iduanju.video.weilai4k",
+  "name": "未来4K",
+  "version": "1.0.3",
+  "author": {
+   "name": "JieBuDiao"
+  },
+  "description": "未来4K（苹果 CMS 夸克源 kl）：电影/电视剧/动漫/综艺/少儿/日韩剧/美剧楼层分类，搜索、详情多线路选集；播放支持 m3u8/mp4 直链、kl- 夸克转码链解码与解析接口兜底。归入 4K 文件夹（uhd）。接口地址可在插件设置覆盖。",
+  "type": "video",
+  "adult": false,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.0",
+  "entry": "main.js",
+  "homeGroup": {
+   "key": "uhd",
+   "label": "4K"
+  },
+  "permissions": {
+   "http": [
+    "110.42.66.100",
+    "*.com",
+    "*.cn",
+    "*.net",
+    "*.org",
+    "*.io",
+    "*.vip",
+    "*.cc",
+    "*.xyz",
+    "*.top",
+    "*.me"
+   ],
+   "media": [
+    "*.com",
+    "*.cn",
+    "*.net",
+    "*.org",
+    "*.io",
+    "*.vip",
+    "*.cc",
+    "*.xyz",
+    "*.top",
+    "*.me"
+   ],
+   "endpoints": [
+    {
+     "scheme": "http",
+     "host": "110.42.66.100",
+     "port": 12678
+    },
+    {
+     "scheme": "http",
+     "host": "110.42.66.100",
+     "port": 5666
+    }
+   ],
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play"
+  ],
+  "settings": [
+   {
+    "key": "api",
+    "name": "接口地址（留空用默认）",
+    "type": "text",
+    "default": ""
+   },
+   {
+    "key": "playUrl",
+    "name": "解析接口（留空用默认）",
+    "type": "text",
+    "default": ""
+   }
+  ],
+  "integrity": "sha256-aB7iRPInQkNKlMgNH41KEyCDdQRzbypm2BllCoW23Y4="
+ },
+ "files": {
+  "main.js": "// 未来4K — idj1 plugin converted in detail from the supplied TVBox Python spider.\n// Source model (reference file, followed faithfully):\n//   Apple-CMS JSON at {api}/provide/vod/from/kl/?ac=detail&t=&pg=&wd=&ids=\n//   categories 2电影 1电视剧 9动漫 10综艺 13少儿 11日韩剧 12美剧.\n//   Episode payloads may be direct m3u8/mp4..., kl-<base64url> Quark\n//   transcode links, or opaque ids that must go through the parse API.\n//   ext overrides in the spider become plugin settings (api / playUrl).\n// Play never returns an opaque/unresolved id as if it were a stream:\n// direct -> kl decode -> parse(original) -> parse(kl-decoded), else a\n// clear E_PARSE. Errors are thrown, never swallowed into empty lists\n// (except a genuinely empty search/category page from the source).\nconst DEFAULT_API = \"http://110.42.66.100:12678/api.php\";\nconst DEFAULT_PARSE = \"http://110.42.66.100:5666/api/?key=c31bfd818ac47875ab4922f03834afcc&url=\";\nconst UA = \"Mozilla/5.0 (Linux; Android 12; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Mobile Safari/537.36\";\nconst CATS = [[\"2\",\"电影\"],[\"1\",\"电视剧\"],[\"9\",\"动漫\"],[\"10\",\"综艺\"],[\"13\",\"少儿\"],[\"11\",\"日韩剧\"],[\"12\",\"美剧\"]];\nconst VIDEO_RE = /\\.(m3u8|mp4|flv|mkv|ts|avi)(\\?|#|$)/i;\nconst URL_KEYS = [\"url\",\"playUrl\",\"play_url\",\"video\",\"m3u8\",\"src\",\"link\",\"data\"];\nconst cache = new Map(); // url -> {at, data}; 5min like the spider, memory only\n\nfunction str(v){ return v==null?\"\":String(v).trim(); }\nfunction pgOf(v){ const n=parseInt(v,10); return isFinite(n)&&n>=1?n:1; }\nfunction setting(k){ try{ return str(host.settings&&host.settings[k]); }catch(e){ return \"\"; } }\nfunction apiBase(){\n  let base=(setting(\"api\")||DEFAULT_API).replace(/\\/+$/,\"\");\n  if(base.indexOf(\"provide/vod\")>=0) return base+\"/\";\n  if(/\\.php$/i.test(base)) return base+\"/provide/vod/from/kl/\";\n  return base+\"/api.php/provide/vod/from/kl/\";\n}\nfunction apiUrl(o){\n  const q=[\"ac=detail\"];\n  if(o.t)q.push(\"t=\"+encodeURIComponent(o.t));\n  if(o.pg)q.push(\"pg=\"+encodeURIComponent(o.pg));\n  if(o.wd)q.push(\"wd=\"+encodeURIComponent(o.wd));\n  if(o.ids)q.push(\"ids=\"+encodeURIComponent(o.ids));\n  return apiBase()+\"?\"+q.join(\"&\");\n}\nasync function getJson(url,label){\n  const hit=cache.get(url);\n  if(hit&&Date.now()-hit.at<300000) return hit.data;\n  let last=null;\n  for(let i=0;i<3;i++){\n    try{\n      const r=await host.http.get(url,{headers:{\"User-Agent\":UA,\"Accept\":\"application/json, text/plain, */*\",\"Accept-Language\":\"zh-CN,zh;q=0.9\"},timeout:12000});\n      const body=str(r.body);\n      if(r.status!==200){ last=host.error(\"E_HTTP\",\"未来4K \"+label+\" HTTP \"+r.status); continue; }\n      if(!body||body===\"null\"){ last=host.error(\"E_PARSE\",\"未来4K \"+label+\" 返回空响应\"); continue; }\n      let data; try{ data=JSON.parse(body); }catch(e){ last=host.error(\"E_PARSE\",\"未来4K \"+label+\" 返回非 JSON\"); continue; }\n      if(!data||typeof data!==\"object\"||Array.isArray(data)){ last=host.error(\"E_PARSE\",\"未来4K \"+label+\" JSON 结构异常\"); continue; }\n      cache.set(url,{at:Date.now(),data:data});\n      if(cache.size>40) cache.delete(cache.keys().next().value);\n      return data;\n    }catch(e){ last=e; host.log(\"未来4K\",label,\"attempt\",i+1,\"failed\",str(e&&e.message)); }\n  }\n  throw last||host.error(\"E_NETWORK\",\"未来4K \"+label+\" 请求失败\");\n}\nfunction item(v){\n  if(!v||typeof v!==\"object\") return null;\n  const id=str(v.vod_id), title=str(v.vod_name);\n  if(!id||!title) return null;\n  const remarks=[str(v.vod_remarks),str(v.vod_year),str(v.vod_area)].filter(Boolean).join(\" · \");\n  const out={id:id,title:title,remarks:remarks,tags:[]};\n  const pic=str(v.vod_pic||v.vod_pic_thumb||v.vod_pic_slide);\n  if(pic) out.cover=pic.indexOf(\"//\")===0?\"https:\"+pic:pic;\n  const type=str(v.type_name); if(type) out.tags.push(type);\n  return out;\n}\nfunction items(data){ return (Array.isArray(data&&data.list)?data.list:[]).map(item).filter(Boolean); }\nfunction hasMore(data,page,count){\n  const pages=parseInt(data&&data.pagecount,10);\n  if(isFinite(pages)&&pages>0) return page<pages;\n  return count>0;\n}\nasync function home(){\n  const categories=CATS.map((c,i)=>{ const o={id:c[0],name:c[1],group:\"频道\"}; if(i===0)o.isHome=true; return o; });\n  try{\n    const data=await getJson(apiUrl({pg:1}),\"首页\");\n    return {categories:categories,items:items(data).slice(0,30)};\n  }catch(e){\n    // Navigation must still render; category() will surface the real error.\n    host.log(\"未来4K home items failed\",str(e&&e.message));\n    return {categories:categories};\n  }\n}\nasync function category(arg){\n  const id=str(arg&&arg.id)||\"2\", page=pgOf(arg&&arg.page);\n  if(!CATS.some(c=>c[0]===id)) throw host.error(\"E_PARSE\",\"未来4K 未知分类 \"+id);\n  const data=await getJson(apiUrl({t:id,pg:page}),\"分类\");\n  const list=items(data);\n  return {items:list,hasMore:hasMore(data,page,list.length)};\n}\nasync function search(arg){\n  const keyword=str(arg&&arg.keyword), page=pgOf(arg&&arg.page);\n  if(!keyword) return {items:[],hasMore:false};\n  const data=await getJson(apiUrl({wd:keyword,pg:page}),\"搜索\");\n  const list=items(data);\n  return {items:list,hasMore:hasMore(data,page,list.length)};\n}\nfunction stripTags(s){\n  return str(s).replace(/<[^>]+>/g,\" \").replace(/&nbsp;/gi,\" \").replace(/&amp;/gi,\"&\")\n    .replace(/&lt;/gi,\"<\").replace(/&gt;/gi,\">\").replace(/&quot;/gi,'\"').replace(/\\s+/g,\" \").trim();\n}\nasync function detail(arg){\n  const id=str(arg&&arg.id).split(\",\")[0].trim();\n  if(!id) throw host.error(\"E_PARSE\",\"未来4K 详情缺少 id\");\n  const data=await getJson(apiUrl({ids:id}),\"详情\");\n  const v=Array.isArray(data.list)?data.list[0]:null;\n  if(!v) throw host.error(\"E_NOT_FOUND\",\"未来4K 未找到该影片\");\n  const base=item(v); if(!base) throw host.error(\"E_PARSE\",\"未来4K 详情缺少标题或 id\");\n  const names=str(v.vod_play_from).split(\"$$$\");\n  const lines=[];\n  str(v.vod_play_url).split(\"$$$\").forEach((group,gi)=>{\n    const episodes=[];\n    group.split(\"#\").forEach(seg=>{\n      seg=seg.trim(); if(!seg)return;\n      const p=seg.indexOf(\"$\");\n      let name=p>=0?seg.slice(0,p).trim():\"\";\n      const url=(p>=0?seg.slice(p+1):seg).trim();\n      if(!url)return;\n      if(!name)name=\"第\"+(episodes.length+1)+\"集\";\n      episodes.push({id:url,name:name.replace(/\\$/g,\" \")});\n    });\n    if(episodes.length) lines.push({name:(str(names[gi])||(\"线路\"+(lines.length+1))).replace(/\\$/g,\" \"),episodes:episodes});\n  });\n  if(!lines.length) throw host.error(\"E_PARSE\",\"未来4K 详情无播放线路\");\n  const tags=[str(v.type_name),str(v.vod_year),str(v.vod_area),str(v.vod_lang)].filter(Boolean);\n  const meta=[];\n  if(str(v.vod_director))meta.push(\"导演：\"+str(v.vod_director));\n  if(str(v.vod_actor))meta.push(\"演员：\"+str(v.vod_actor));\n  if(str(v.vod_score)&&str(v.vod_score)!==\"0\")meta.push(\"评分：\"+str(v.vod_score));\n  const out={id:id,title:base.title,desc:[stripTags(v.vod_content||v.vod_blurb),meta.join(\" · \")].filter(Boolean).join(\"\\n\"),tags:tags,lines:lines};\n  if(base.cover)out.cover=base.cover;\n  return out;\n}\nfunction decodeKl(url){\n  if(!url||url.length<=3||url.slice(0,3).toLowerCase()!==\"kl-\")return \"\";\n  let raw=url.slice(3); const cut=raw.indexOf(\"?\"); if(cut>0)raw=raw.slice(0,cut);\n  raw=raw.replace(/-/g,\"+\").replace(/_/g,\"/\");\n  while(raw.length%4)raw+=\"=\";\n  try{\n    const txt=str(host.codec.base64Decode(raw,{to:\"utf8\"}));\n    return /^(https?:)?\\/\\//i.test(txt)?txt:\"\";\n  }catch(e){ host.log(\"未来4K kl decode failed\",str(e&&e.message)); return \"\"; }\n}\nfunction pick(obj,depth){\n  depth=depth||0; if(depth>4||obj==null)return \"\";\n  if(typeof obj===\"string\"){ const s=obj.trim(); return /^(https?:)?\\/\\//i.test(s)?s:\"\"; }\n  if(Array.isArray(obj)){ for(const x of obj){ const r=pick(x,depth+1); if(r)return r; } return \"\"; }\n  if(typeof obj===\"object\"){\n    for(const k of URL_KEYS){ if(k in obj){ const r=pick(obj[k],depth+1); if(r)return r; } }\n    for(const k in obj){ const v=obj[k]; if(v&&typeof v===\"object\"){ const r=pick(v,depth+1); if(r)return r; } }\n  }\n  return \"\";\n}\nasync function resolveViaParse(url){\n  let api=(setting(\"playUrl\")||DEFAULT_PARSE).trim();\n  if(!api)return \"\";\n  if(api.indexOf(\"url=\")<0) api+=api.endsWith(\"?\")||api.endsWith(\"&\")?\"url=\":(api.indexOf(\"?\")>=0?\"&url=\":\"?url=\");\n  try{\n    const r=await host.http.get(api+encodeURIComponent(url),{headers:{\"User-Agent\":UA,\"Accept\":\"application/json, text/plain, */*\"},timeout:15000});\n    const txt=str(r.body);\n    if(r.status!==200||!txt){ host.log(\"未来4K parse HTTP\",r.status); return \"\"; }\n    try{ const picked=pick(JSON.parse(txt)); if(picked)return picked; }catch(e){}\n    const m=/\"url\"\\s*:\\s*\"([^\"]+)\"/.exec(txt);\n    if(m)return m[1].replace(/\\\\\\//g,\"/\");\n    if(/^https?:\\/\\//i.test(txt))return txt.split(/\\r?\\n/)[0].trim();\n  }catch(e){ host.log(\"未来4K parse failed\",str(e&&e.message)); }\n  return \"\";\n}\nfunction stream(url,name){\n  if(url.indexOf(\"//\")===0)url=\"https:\"+url;\n  const format=/\\.m3u8(\\?|#|$)/i.test(url)?\"hls\":\"video\";\n  return {streams:[{name:name||\"未来4K\",url:url,format:format,headers:{\"User-Agent\":UA,\"Referer\":DEFAULT_API+\"/\"}}]};\n}\nasync function play(arg){\n  const pid=str((arg&&arg.episodeId)||(arg&&arg.id));\n  if(!pid)throw host.error(\"E_PARSE\",\"未来4K 播放缺少集 id\");\n  if(/^(https?:)?\\/\\//i.test(pid)&&VIDEO_RE.test(pid))return stream(pid);\n  const kl=decodeKl(pid);\n  if(kl&&VIDEO_RE.test(kl))return stream(kl);\n  let real=await resolveViaParse(pid);\n  if((!real||!VIDEO_RE.test(real))&&kl)real=await resolveViaParse(kl);\n  if(real&&VIDEO_RE.test(real))return stream(real);\n  throw host.error(\"E_PARSE\",\"未来4K 解析接口未返回可播放直链（源可能已失效）\");\n}\nexport default {home:home,category:category,search:search,detail:detail,play:play};\n"
+ }
+}
