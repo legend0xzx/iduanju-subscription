@@ -1,0 +1,186 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.beeg.iduanju",
+  "name": "Beeg",
+  "version": "1.2.1",
+  "author": {
+   "name": "JieBuDiao"
+  },
+  "type": "video",
+  "adult": true,
+  "description": "Beeg：精选/题材/演员/标签楼层分类，源站16题材全收录，支持搜索、演员合集、详情与多画质播放。",
+  "minAppVersion": "1.0",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "store.externulls.com",
+    "beeg.com",
+    "*.beeg.com",
+    "externulls.com",
+    "*.externulls.com",
+    "ahacdn.me",
+    "*.ahacdn.me"
+   ],
+   "media": [
+    "beeg.com",
+    "*.beeg.com",
+    "externulls.com",
+    "*.externulls.com",
+    "ahacdn.me",
+    "*.ahacdn.me"
+   ],
+   "storage": true
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play",
+   "browse"
+  ],
+  "settings": [
+   {
+    "key": "quality",
+    "name": "优先画质",
+    "type": "select",
+    "default": "最高可用画质",
+    "options": [
+     "最高可用画质",
+     "1080p",
+     "720p",
+     "480p"
+    ]
+   },
+   {
+    "key": "actorSlug",
+    "name": "演员合集：选择演员",
+    "type": "select",
+    "default": "SweetieFox",
+    "options": [
+     "Comatozze",
+     "SweetieFox",
+     "DianaRider",
+     "CandyLove",
+     "EvaElfie",
+     "JulieJess",
+     "Anastangel",
+     "AnnyWalker",
+     "LanaRhoades",
+     "RuthLee",
+     "Shinaryen",
+     "JennyKitty",
+     "FantasyBabe",
+     "AngelX",
+     "Miu",
+     "Syndicete",
+     "EmiliaBunny",
+     "404HotFound",
+     "Gattouz0",
+     "Sybil",
+     "PinkLoving",
+     "AbellaDanger",
+     "RileyReid",
+     "MartinPaola",
+     "LilKarina",
+     "EmilyWillis",
+     "Reislin",
+     "Allinika",
+     "AngelaWhite",
+     "BonnieBlaze",
+     "LexiLore",
+     "LinaMigurtt",
+     "CoryChase",
+     "ElsaJean",
+     "KeraBear",
+     "MiaMalkova",
+     "YummyMira",
+     "LenaPaul",
+     "KateKuray",
+     "DickForLily",
+     "BlakeBlossom",
+     "GabbieCarter",
+     "SkyeYoung",
+     "SolaZola",
+     "LeahMeow",
+     "MelodyMarks",
+     "NikkyDandeli",
+     "Yuiwoo",
+     "NicoleAniston",
+     "AdrianaChechik",
+     "CarlaCute",
+     "CarolinaJackson",
+     "MyAnny",
+     "KenzieReeves",
+     "TelariLove",
+     "MollyLittle",
+     "BunnyRabbits",
+     "SugaryKitty",
+     "PurpleBitch",
+     "AmateurTwo",
+     "ValentinaNappi",
+     "LexiLuna",
+     "CutieKim",
+     "TruKait",
+     "CarryLight",
+     "GinaValentina",
+     "MollyRedWolf",
+     "LizzyWild",
+     "DaniDaniels",
+     "LaurenPhillips",
+     "Mysaaat",
+     "JennyLux",
+     "AnnaCherry",
+     "BunnyBlondy",
+     "ArinaFox",
+     "MilaLioness",
+     "ElizaIbarra",
+     "StacyCruz",
+     "AutumnFalls",
+     "LilyCute",
+     "Yinyleon",
+     "SiaSiberia",
+     "DianaDaniels",
+     "RosieRider",
+     "NathGomez",
+     "LuxuryGirl",
+     "JohnnySins",
+     "SkylarVox",
+     "LittleCaprice",
+     "LuxuryMur",
+     "AlinaLopez",
+     "EstterMuniz",
+     "KuporovaaKrupa",
+     "JiaLissa",
+     "KrystalBoyd",
+     "MissLexa"
+    ]
+   },
+   {
+    "key": "customActorSlug",
+    "name": "演员合集：其他演员标识（填写后覆盖选择）",
+    "type": "text",
+    "default": ""
+   },
+   {
+    "key": "tag",
+    "name": "标签作品：标签（多个标签用英文逗号分隔）",
+    "type": "text",
+    "default": "amateur"
+   }
+  ],
+  "integrity": {
+   "files": {
+    "main.js": "sha256-gnmSUbROisFKgYKJ5UvNJTGp1Ym1yzMoxWH49Sh8tPw="
+   }
+  },
+  "homeGroup": {
+   "key": "study2",
+   "label": "学习强国"
+  }
+ },
+ "files": {
+  "main.js": "/**\n * Beeg for iDuanJu / idj1, ported from the user's CapyPlayer Beeg v1.2.9.\n * Single ES module: host is supplied by iDuanJu. No browser or Node APIs.\n */\nconst SITE = 'https://beeg.com';\nconst API = 'https://store.externulls.com';\nconst PAGE_SIZE = 48;\nconst ACTOR_PAGE_SIZE = 28;\nconst HEADERS = {\n  Accept: 'application/json, text/plain, */*',\n  Referer: SITE + '/', Origin: SITE, 'User-Agent': 'Mozilla/5.0'\n};\nconst STREAM_HEADERS = { Referer: SITE + '/', Origin: SITE, 'User-Agent': 'Mozilla/5.0' };\nconst CATEGORIES = [\n  { id: 'index', name: '首页推荐', isHome: true, group: '精选' },\n  { id: 'hot', name: '热门排行', group: '精选' },\n  { id: 'browse:tag:Reality', name: '真人实境', group: '题材' },\n  { id: 'browse:tag:Interracial', name: '跨种族', group: '题材' },\n  { id: 'browse:tag:RolePlay', name: '角色扮演', group: '题材' },\n  { id: 'browse:tag:Public', name: '公共场所', group: '题材' },\n  { id: 'browse:tag:Cosplay', name: 'Cosplay', group: '题材' },\n  { id: 'browse:tag:Taboo', name: '禁忌', group: '题材' },\n  { id: 'browse:tag:Transsexual', name: '变性', group: '题材' },\n  { id: 'browse:tag:Group', name: '多人', group: '题材' },\n  { id: 'browse:tag:BDSM', name: 'BDSM', group: '题材' },\n  { id: 'browse:tag:Celebrity', name: '名人', group: '题材' },\n  { id: 'browse:tag:Family', name: '家庭', group: '题材' },\n  { id: 'browse:tag:AltGirl', name: '另类女孩', group: '题材' },\n  { id: 'browse:tag:Softcore', name: '软色情', group: '题材' },\n  { id: 'browse:tag:Nudity', name: '裸体', group: '题材' },\n  { id: 'browse:tag:Medical', name: '医疗', group: '题材' },\n  { id: 'browse:tag:Classic', name: '经典', group: '题材' },\n  { id: 'actors', name: '推荐演员', group: '演员' },\n  { id: 'actor', name: '演员合集', group: '演员' },\n  { id: 'tag', name: '标签作品', group: '标签' }\n];\n\nfunction fail(code, message) { throw host.error(code, message); }\n// Android counts blocking host HTTP against a 30-second call limit.\n// Leave four seconds for native glue and return an error instead of disabling the plugin.\nlet callDeadline = 0;\nfunction beginCall() { callDeadline = Date.now() + 26000; }\nfunction remainingTime() { return Math.max(0, callDeadline - Date.now()); }\nfunction apiTimeout() {\n  const remaining = remainingTime();\n  if (remaining < 1000) fail('E_TIMEOUT', '站点响应过慢，请稍后重试');\n  return Math.min(20000, remaining);\n}\nfunction pageNumber(value) {\n  if (value === undefined || value === null || value === '') return 1;\n  const page = Number(value);\n  if (!Number.isSafeInteger(page) || page < 1 || page > 1000000) fail('E_INPUT', '页码必须是 1 到 1000000 之间的整数');\n  return page;\n}\nfunction fileId(value) {\n  if (typeof value === 'number' && !Number.isSafeInteger(value)) fail('E_PARSE', '站点返回的文件 ID 超出安全整数范围');\n  let id = String(value === undefined || value === null ? '' : value).trim();\n  if (!/^\\d{1,19}$/.test(id)) fail('E_INPUT', '文件 ID 无效');\n  id = id.replace(/^0+(?=\\d)/, '');\n  if (id === '0') fail('E_INPUT', '文件 ID 不能为 0');\n  return id;\n}\nfunction qualitySetting(value) {\n  const quality = String(value || (host.settings || {}).quality || '最高可用画质');\n  const choices = { '最高可用画质': 'best', best: 'best', '1080p': '1080', '720p': '720', '480p': '480', '1080': '1080', '720': '720', '480': '480' };\n  if (!Object.prototype.hasOwnProperty.call(choices, quality)) fail('E_INPUT', '优先画质设置无效');\n  return choices[quality];\n}\nfunction parseVideo(value) {\n  const input = String(value || '').trim();\n  const match = /^(?:https?:\\/\\/(?:www\\.)?beeg\\.com\\/(?:video\\/)?)?-?(\\d{1,20})(?:\\?([^#\\s]*))?(?:#([^\\s]*))?$/i.exec(input);\n  if (!match) fail('E_INPUT', '请输入有效的 Beeg 视频链接或数字文件 ID');\n  const id = fileId(match[1].replace(/^0+(?=\\d)/, ''));\n  let clip = null;\n  const query = match[2] || '';\n  const range = /(?:^|&)t=(\\d+)-(\\d+)(?:&|$)/.exec(query);\n  if (/(?:^|&)t=/.test(query) && !range) fail('E_INPUT', '视频时间范围无效');\n  if (range) {\n    const start = Number(range[1]), end = Number(range[2]);\n    if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || end <= start) fail('E_INPUT', '视频时间范围无效');\n    clip = { fc_start: start, fc_end: end };\n  }\n  const qualityMatch = /(?:^|&)(?:capy-quality|quality)=([^&]*)/.exec(match[3] || '');\n  const explicitQuality = qualityMatch ? qualitySetting(qualityMatch[1]) : null;\n  return { id, clip, quality: explicitQuality || qualitySetting(), explicitQuality };\n}\nfunction videoId(id, clip, quality) {\n  return SITE + '/-0' + fileId(id) + (clip ? '?t=' + clip.fc_start + '-' + clip.fc_end : '') + (quality ? '#quality=' + quality : '');\n}\nfunction queryString(params) {\n  return Object.keys(params || {}).map(key => encodeURIComponent(key) + '=' + encodeURIComponent(params[key])).join('&');\n}\nasync function request(path, params, label, allowText, maxTimeout) {\n  const query = queryString(params), timeout = Math.min(apiTimeout(), maxTimeout || 20000);\n  let response;\n  try {\n    response = await host.http.get(API + path + (query ? '?' + query : ''), {\n      headers: HEADERS, timeout, responseType: 'text'\n    });\n  } catch (error) {\n    if (error && /^E_(?:DOMAIN|PERMISSION|CF)/.test(error.code || '')) throw error;\n    fail('E_HTTP', label + '网络请求失败，请检查到站点的网络连接');\n  }\n  if (!response || response.status < 200 || response.status >= 300) {\n    fail(response && response.status === 404 ? 'E_NOT_FOUND' : 'E_HTTP', label + '请求失败（HTTP ' + (response ? response.status : '未知') + '）');\n  }\n  let data = response.body;\n  if (typeof data === 'string') {\n    const text = data.trim();\n    if (!text) fail('E_PARSE', label + '返回了空响应');\n    try { data = JSON.parse(text); }\n    catch (_) {\n      if (allowText && !/^\\s*</.test(text)) return text;\n      fail('E_PARSE', label + '返回的内容不是有效 JSON');\n    }\n  }\n  if (data === null || data === undefined) fail('E_PARSE', label + '返回了空数据');\n  return data;\n}\nfunction videoRows(data, label) {\n  if (Array.isArray(data)) return data;\n  if (data && Array.isArray(data.videos)) return data.videos;\n  fail('E_PARSE', label + '数据结构发生变化，未找到视频数组');\n}\nfunction firstFact(row) {\n  let first = null;\n  (row && Array.isArray(row.fc_facts) ? row.fc_facts : []).forEach(fact => {\n    if (!fact || typeof fact !== 'object') return;\n    if (!first) { first = fact; return; }\n    const left = String(fact.id || ''), right = String(first.id || '');\n    if (/^\\d+$/.test(left) && (!/^\\d+$/.test(right) || left.length < right.length || (left.length === right.length && left < right))) first = fact;\n  });\n  return first || {};\n}\nfunction field(file, key) {\n  if (file.stuff && typeof file.stuff[key] === 'string') return file.stuff[key].trim();\n  const data = Array.isArray(file.data) ? file.data : [];\n  const found = data.find(item => item && item.cd_column === key && typeof item.cd_value === 'string');\n  if (found) return found.cd_value.trim();\n  if (key === 'sf_name') {\n    const fallback = data.find(item => item && typeof item.cd_value === 'string' && item.cd_value.trim());\n    if (fallback) return fallback.cd_value.trim();\n  }\n  return '';\n}\nfunction views(row) {\n  let best = 0;\n  (row && Array.isArray(row.fc_facts) ? row.fc_facts : []).forEach(fact => {\n    if (!fact || fact.fc_st_views === undefined || fact.fc_st_views === null || fact.fc_st_views === '') return;\n    const count = Number(fact.fc_st_views);\n    if (Number.isFinite(count) && count >= 0 && count <= 1e15) best = Math.max(best, Math.floor(count));\n  });\n  return best;\n}\nfunction viewLabel(count) {\n  if (count <= 0) return '';\n  if (count < 10000) return count + ' 次观看';\n  if (count < 100000000) return (Math.round(count / 1000) / 10) + ' 万次观看';\n  return (Math.round(count / 10000000) / 10) + ' 亿次观看';\n}\nfunction videoCard(row, clip, quality) {\n  if (!row || !row.file || typeof row.file !== 'object' || Array.isArray(row.file)) fail('E_PARSE', '视频条目缺少 file 字段');\n  const file = row.file, id = fileId(file.id), fact = firstFact(row);\n  const card = { id: videoId(id, clip, quality), title: field(file, 'sf_name') || 'Beeg ' + id };\n  const frames = Array.isArray(fact.fc_thumbs) ? fact.fc_thumbs : [];\n  for (const raw of frames) {\n    const frame = Number(raw);\n    if (raw !== null && raw !== '' && Number.isSafeInteger(frame) && frame >= 0) {\n      card.cover = 'https://thumbs.externulls.com/videos/' + id + '/' + frame + '.webp?size=480x272';\n      break;\n    }\n  }\n  const date = typeof fact.fc_created === 'string' ? /^\\d{4}-\\d{2}-\\d{2}/.exec(fact.fc_created) : null;\n  if (date) card.year = date[0].slice(0, 4);\n  const count = views(row), label = viewLabel(count);\n  card.orientation = 'landscape';\n  card.playCount = count;\n  if (label) card.remarks = label;\n  const seconds = Number(file.fl_duration);\n  if (Number.isFinite(seconds) && seconds > 0 && seconds <= 864000) {\n    const n = Math.floor(seconds);\n    card.durationText = Math.floor(n / 60) + ':' + ('0' + (n % 60)).slice(-2);\n  }\n  if (date) card.publishedText = date[0];\n  const owner = (Array.isArray(row.tags) ? row.tags : []).find(tag => tag && tag.is_owner === true && typeof tag.tg_name === 'string' && tag.tg_name.trim());\n  if (owner) {\n    card.author = owner.tg_name.trim().slice(0, 80);\n    card.authorAvatar = actorCover(owner);\n    try {\n      const info = actorInfo([owner.tg_slug, card.author, card.authorAvatar, 1]);\n      card.authorId = actorId(info);\n    } catch (_) { /* A missing creator slug does not invalidate a video. */ }\n  }\n  // reactions_count is not a stable like-count contract. Never invent a total.\n  return card;\n}\nfunction mapVideos(rows, hot) {\n  let ordered = rows;\n  if (hot) ordered = rows.map((row, index) => ({ row, index, views: views(row) }))\n    .sort((a, b) => b.views - a.views || a.index - b.index).map(entry => entry.row);\n  const seen = Object.create(null), items = [];\n  ordered.forEach(row => {\n    let card;\n    try { card = videoCard(row); }\n    catch (_) { host.log('[Beeg] 跳过缺少有效文件 ID 的视频条目'); return; }\n    if (!seen[card.id]) { seen[card.id] = true; items.push(card); }\n  });\n  if (rows.length && !items.length) fail('E_PARSE', '本页所有视频条目均无法解析');\n  const authors = items.filter(item => item.authorId).map(item => [item.authorId.slice(11).split('?')[0], item.author, item.authorAvatar]);\n  if (authors.length) rememberActors(authors);\n  return items;\n}\nfunction actorSlug(value) {\n  const slug = typeof value === 'string' ? value.trim() : '';\n  if (!slug || slug.length > 200 || /[\\s\\u0000-\\u001f\\u007f<>\\\\/?:#,&=]/.test(slug) || slug === '.' || slug.indexOf('..') >= 0) fail('E_INPUT', '演员标识无效');\n  return slug;\n}\nfunction actorCover(actor) {\n  const thumbs = Array.isArray(actor.thumbs) ? actor.thumbs : [];\n  for (const photo of thumbs) {\n    if (!photo || !/^[a-z0-9_-]{1,200}$/i.test(String(photo.id || ''))) continue;\n    const crop = Array.isArray(photo.crops) ? photo.crops[0] : null;\n    const query = crop && /^[a-z0-9_-]{1,200}$/i.test(String(crop.id || '')) ? 'crop_id=' + encodeURIComponent(crop.id) + '&' : '';\n    return 'https://thumbs.externulls.com/photos/' + encodeURIComponent(photo.id) + '/to.webp?' + query + 'size_new=128x128';\n  }\n  return '';\n}\nfunction actorInfo(values) {\n  if (!Array.isArray(values) || values.length !== 4) fail('E_INPUT', '演员详情参数无效');\n  const slug = actorSlug(values[0]), name = String(values[1] || slug).trim(), cover = String(values[2] || ''), page = pageNumber(values[3]);\n  if (!name || name.length > 200 || /[\\u0000-\\u001f\\u007f]/.test(name)) fail('E_INPUT', '演员姓名无效');\n  if (cover && !/^https:\\/\\/thumbs\\.externulls\\.com\\/photos\\/[a-z0-9_-]{1,200}\\/to\\.webp\\?(?:crop_id=[a-z0-9_-]{1,200}&)?size_new=128x128$/i.test(cover)) fail('E_INPUT', '演员封面地址无效');\n  return { slug, name, cover, page };\n}\nfunction actorId(info, page) {\n  // The native video model truncates IDs to 300 characters. Keep metadata out of IDs.\n  return 'beeg:actor:' + info.slug + '?page=' + (page === undefined ? info.page : page);\n}\nfunction cachedActors() {\n  try {\n    const cached = host.storage.get('beeg.actors');\n    return Array.isArray(cached) ? cached : [];\n  } catch (_) { return []; }\n}\nfunction rememberActors(actors) {\n  const slugs = Object.create(null), cache = [];\n  actors.concat(cachedActors()).forEach(entry => {\n    if (!Array.isArray(entry) || slugs[entry[0]] || cache.length >= 256) return;\n    slugs[entry[0]] = true; cache.push(entry);\n  });\n  try { host.storage.set('beeg.actors', cache); }\n  catch (_) { host.log('[Beeg] 演员资料暂时无法缓存，作品仍可通过演员标识打开'); }\n}\nfunction parseActor(id) {\n  const input = String(id || '');\n  if (input.indexOf('beeg:actor:') !== 0) return null;\n  const match = /^beeg:actor:([^?]+)\\?page=(\\d+)$/.exec(input);\n  if (!match) fail('E_INPUT', '演员详情链接参数无效');\n  const slug = actorSlug(match[1]), page = pageNumber(match[2]);\n  const cached = cachedActors().find(entry => Array.isArray(entry) && entry[0] === slug);\n  if (cached) {\n    try { return actorInfo([slug, cached[1], cached[2], page]); }\n    catch (_) { /* A stale cache must not prevent opening saved actor cards. */ }\n  }\n  return actorInfo([slug, slug, '', page]);\n}\nfunction selectedActor() {\n  const settings = host.settings || {};\n  return actorSlug(settings.customActorSlug && String(settings.customActorSlug).trim() ? settings.customActorSlug : (settings.actorSlug || 'SweetieFox'));\n}\nfunction tagValue(value) {\n  const tag = String(value || '').trim().toLowerCase();\n  if (tag.length > 200 || /[\\u0000-\\u001f\\u007f]/.test(tag) || tag === '.' || tag === '..') fail('E_INPUT', '标签关键词过长或包含无效字符');\n  return tag;\n}\nconst BROWSE_TTL = 10 * 60 * 1000;\nfunction browseSlug(value) {\n  const slug = typeof value === 'string' ? value : '';\n  if (!/^[a-z0-9][a-z0-9_-]{0,199}$/i.test(slug)) fail('E_INPUT', '浏览标签标识无效');\n  return slug;\n}\nfunction browseCategory(id) {\n  if (id === 'index') return 'index';\n  if (id.indexOf('browse:tag:') !== 0) fail('E_INPUT', '未知的浏览分类');\n  return browseSlug(id.slice(11));\n}\nfunction browseStored(key) {\n  try { const v = host.storage.get(key); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }\n  catch (_) { return {}; }\n}\nfunction browseSave(key, value) {\n  try { host.storage.set(key, value); }\n  catch (_) { host.log('[Beeg] 浏览元数据无法缓存，当前页面仍可使用'); }\n}\nfunction browseChoices(rows, max) {\n  const seen = Object.create(null), result = [];\n  rows.forEach(tag => {\n    try {\n      if (!tag || typeof tag.tg_name !== 'string' || !tag.tg_name.trim()) return;\n      const slug = browseSlug(tag.tg_slug);\n      if (seen[slug] || result.length >= max) return;\n      seen[slug] = true;\n      const item = { id: 'browse:tag:' + slug, name: tag.tg_name.trim().slice(0, 80) };\n      const cover = actorCover(tag);\n      if (cover) item.cover = cover;\n      result.push(item);\n    } catch (_) { /* Ignore malformed individual tags, not the whole feed. */ }\n  });\n  return result;\n}\nfunction rememberChannels(rows) {\n  const owners = [];\n  rows.forEach(row => (row && Array.isArray(row.tags) ? row.tags : []).forEach(tag => {\n    if (tag && tag.is_owner === true) owners.push(tag);\n  }));\n  // These are actual owners/creators from the feed, not an invented channel API.\n  const items = browseChoices(owners, 24);\n  if (items.length || !rows.length) browseSave('beeg.browse.channels.v1', { at: Date.now(), items });\n}\nfunction browseActors(rows) {\n  const actors = [], cache = [], seen = Object.create(null);\n  rows.forEach(actor => {\n    try {\n      if (!actor || typeof actor.tg_name !== 'string') return;\n      const info = actorInfo([actor.tg_slug, actor.tg_name, actorCover(actor), 1]);\n      if (seen[info.slug] || actors.length >= 10) return;\n      seen[info.slug] = true;\n      actors.push({ id: actorId(info), title: info.name, cover: info.cover, remarks: '查看作品' });\n      cache.push([info.slug, info.name, info.cover]);\n    } catch (_) { /* One malformed person must not hide the rest of the navigation. */ }\n  });\n  if (rows.length && !actors.length) fail('E_PARSE', '演员导航条目均无效');\n  rememberActors(cache);\n  return actors;\n}\nasync function browseNavigation(refresh) {\n  const now = Date.now(), saved = browseStored('beeg.browse.navigation.v1'), warnings = [];\n  const result = { actors: [], channels: [], topics: [], warnings };\n  for (const section of ['actors', 'topics']) {\n    const old = saved[section];\n    const validOld = old && Array.isArray(old.items) && typeof old.at === 'number' && old.at <= now && now - old.at < 86400000;\n    if (validOld) result[section] = old.items.slice(0, section === 'actors' ? 10 : 48);\n    if (!refresh && validOld && now - old.at < BROWSE_TTL) continue;\n    try {\n      const params = { check: true, tagged_by: true, get_original: true, slug: section === 'actors' ? 'person' : 'category', limit: section === 'actors' ? 10 : 48, offset: 0 };\n      if (section === 'actors') params.order = 'tg_followers desc';\n      const rows = await request('/tag/child', params, section === 'actors' ? '演员导航' : '题材导航', false, 4000);\n      if (!Array.isArray(rows)) fail('E_PARSE', '导航数据结构无效');\n      const items = section === 'actors' ? browseActors(rows) : browseChoices(rows, 48);\n      if (rows.length && !items.length) fail('E_PARSE', '导航条目均无效');\n      result[section] = items;\n      saved[section] = { at: Date.now(), items };\n    } catch (error) {\n      warnings.push((section === 'actors' ? '演员' : '题材') + '导航暂时不可用' + (result[section].length ? '，显示上次结果' : '') + '，可点击重试');\n      host.log('[Beeg] 导航加载失败：' + String(error && error.code || 'E_HTTP'));\n    }\n  }\n  browseSave('beeg.browse.navigation.v1', saved);\n  const channels = browseStored('beeg.browse.channels.v1');\n  if (Array.isArray(channels.items) && typeof channels.at === 'number' && channels.at <= Date.now() && Date.now() - channels.at < 86400000) result.channels = channels.items.slice(0, 24);\n  return result;\n}\nasync function listVideos(slug, page, order) {\n  const params = { limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE };\n  if (order) params.order = order;\n  const rows = videoRows(await request('/tag/videos/' + encodeURIComponent(slug), params, '视频列表'), '视频列表');\n  if (slug === 'index' && page === 1) rememberChannels(rows);\n  return { items: mapVideos(rows), page, hasMore: rows.length >= PAGE_SIZE };\n}\nasync function listActors(page) {\n  const offset = (page - 1) * 100;\n  const windows = [{ offset, limit: 48 }, { offset: offset + 48, limit: 48 }, { offset: offset + 96, limit: 10 }];\n  const batches = await Promise.all(windows.map(window => request('/tag/child', {\n    check: true, slug: 'person', tagged_by: true, get_original: true,\n    limit: window.limit, offset: window.offset, order: 'tg_followers desc'\n  }, '演员排名')));\n  let rows = [];\n  batches.forEach(batch => {\n    if (!Array.isArray(batch)) fail('E_PARSE', '演员排名数据结构无效');\n    rows = rows.concat(batch);\n  });\n  const seen = Object.create(null), items = [], actors = [];\n  rows.slice(0, 100).forEach(actor => {\n    try {\n      if (!actor || typeof actor.tg_name !== 'string' || !actor.tg_name.trim()) return;\n      const info = actorInfo([actor.tg_slug, actor.tg_name, actorCover(actor), 1]);\n      if (seen[info.slug]) return;\n      seen[info.slug] = true;\n      const card = { id: actorId(info), title: info.name, remarks: '查看作品' };\n      if (info.cover) card.cover = info.cover;\n      items.push(card);\n      actors.push([info.slug, info.name, info.cover]);\n    } catch (_) { host.log('[Beeg] 跳过无效演员条目'); }\n  });\n  if (rows.length && !items.length) fail('E_PARSE', '本页所有演员条目均无法解析');\n  rememberActors(actors);\n  return { items, page, hasMore: rows.length > 100 };\n}\nasync function actorDetail(info) {\n  const rows = videoRows(await request('/tag/videos/' + encodeURIComponent(info.slug), {\n    limit: ACTOR_PAGE_SIZE + 1, offset: (info.page - 1) * ACTOR_PAGE_SIZE\n  }, '演员作品'), '演员作品');\n  const works = mapVideos(rows.slice(0, ACTOR_PAGE_SIZE), true);\n  const previousId = info.page > 1 ? actorId(info, info.page - 1) : '';\n  const nextId = rows.length > ACTOR_PAGE_SIZE && info.page < 1000000 ? actorId(info, info.page + 1) : '';\n  // Keep navigation cards for existing clients; new clients render explicit pagination.\n  const items = works.slice();\n  if (previousId) items.push({ id: previousId, title: '上一页 · ' + info.name + '（第' + (info.page - 1) + '页）', remarks: '翻页' });\n  if (nextId) items.push({ id: nextId, title: '下一页 · ' + info.name + '（第' + (info.page + 1) + '页）', remarks: '翻页' });\n  const listPage = { kind: 'actor', page: info.page, pageSize: ACTOR_PAGE_SIZE };\n  if (previousId) listPage.previousId = previousId;\n  if (nextId) listPage.nextId = nextId;\n  return {\n    mode: 'list', title: info.name, cover: info.cover,\n    desc: (works.length ? '本页作品按播放量从高到低排列。点击作品查看详情，通过上一页／下一页逐页浏览。' : '本页暂无作品。') + '第' + info.page + '页。',\n    items,\n    listPage\n  };\n}\nasync function loadVideo(parsed) {\n  const data = await request('/facts/file/' + parsed.id, parsed.clip || {}, '视频详情');\n  if (!data.file || fileId(data.file.id) !== parsed.id) fail('E_PARSE', '详情返回的文件 ID 不匹配');\n  return data;\n}\nfunction mediaUrl(value, relative) {\n  if (typeof value !== 'string' || !value.trim()) return '';\n  let url = value.trim();\n  if (/[\\s<>\\\\]/.test(url)) return '';\n  if (url.indexOf('//') === 0) url = 'https:' + url;\n  else if (relative && !/^[a-z][a-z0-9+.-]*:/i.test(url)) url = 'https://video.beeg.com/' + url.replace(/^\\/+/, '');\n  const match = /^https:\\/\\/([^/?#]+)(\\/[^#]*)?$/i.exec(url);\n  if (!match || !/^(?:[a-z0-9-]+\\.)*(?:beeg\\.com|externulls\\.com|ahacdn\\.me)$/i.test(match[1])) return '';\n  return /\\.m3u8(?:[?&/]|$)/i.test(url) ? url : '';\n}\nfunction relativeMediaUrl(value, base) {\n  if (typeof value !== 'string') return '';\n  const uri = value.trim();\n  if (!uri || /[\\s<>\\\\]/.test(uri)) return '';\n  if (/^(?:[a-z][a-z0-9+.-]*:)?\\/\\//i.test(uri)) return mediaUrl(uri, false);\n  if (/^[a-z][a-z0-9+.-]*:/i.test(uri)) return '';\n  const origin = /^(https:\\/\\/[^/]+)/i.exec(base);\n  if (!origin) return '';\n  if (uri.charAt(0) === '/') return mediaUrl(origin[1] + uri, false);\n  const path = base.split('?')[0];\n  if (uri.charAt(0) === '?') return mediaUrl(path + uri, false);\n  const url = path.slice(0, path.lastIndexOf('/') + 1) + uri;\n  const queryAt = url.indexOf('?'), query = queryAt < 0 ? '' : url.slice(queryAt);\n  const parts = (queryAt < 0 ? url : url.slice(0, queryAt)).slice(origin[1].length).split('/'), normalized = [];\n  parts.forEach(part => {\n    if (part === '..') { if (normalized.length > 1) normalized.pop(); }\n    else if (part !== '.') normalized.push(part);\n  });\n  return mediaUrl(origin[1] + normalized.join('/') + query, false);\n}\nfunction legacySources(data) {\n  let resources = data.file && data.file.hls_resources;\n  if (!resources || !Object.keys(resources).length) resources = firstFact(data).hls_resources;\n  const sources = [];\n  if (resources && typeof resources === 'object' && !Array.isArray(resources)) Object.keys(resources).forEach(key => {\n    const url = mediaUrl(resources[key], true), height = /(?:fl_cdn_)?(\\d{3,4})/.exec(key);\n    if (url) sources.push({ height: height ? Number(height[1]) : 0, url });\n  });\n  return sources;\n}\nasync function readManifest(url) {\n  const remaining = remainingTime();\n  if (remaining < 1000) return null;\n  let response;\n  try {\n    response = await host.http.get(url, { headers: Object.assign({ Accept: 'application/vnd.apple.mpegurl, */*' }, STREAM_HEADERS), timeout: Math.min(12000, remaining), responseType: 'text' });\n  } catch (_) {\n    host.log('[Beeg] 画质清单暂时无法读取，保留站点提供的自动画质地址');\n    return null;\n  }\n  if (!response || response.status < 200 || response.status >= 300) {\n    host.log('[Beeg] 画质清单请求失败，保留站点提供的自动画质地址');\n    return null;\n  }\n  if (typeof response.body !== 'string' || !/^\\uFEFF?\\s*#EXTM3U/.test(response.body)) fail('E_PARSE', '播放服务器未返回有效的 HLS 清单');\n  return response.body;\n}\nfunction manifestSources(text, base, fallbackHeight) {\n  if (!text) return [{ height: 0, url: base }];\n  // Keep separate audio attached to its master rather than returning silent video variants.\n  const hasSeparateAudio = text.split(/\\r?\\n/).some(line => /^\\s*#EXT-X-MEDIA:/i.test(line) && /(?:[:,])\\s*TYPE=AUDIO(?:,|\\s*$)/i.test(line) && /(?:[:,])\\s*URI=/i.test(line));\n  if (hasSeparateAudio) return [{ height: 0, url: base }];\n  const lines = text.split(/\\r?\\n/), sources = [];\n  let variants = false;\n  for (let i = 0; i < lines.length; i++) {\n    if (lines[i].trim().indexOf('#EXT-X-STREAM-INF:') !== 0) continue;\n    variants = true;\n    const resolution = /RESOLUTION=\\d+x(\\d+)/i.exec(lines[i]);\n    for (let j = i + 1; j < lines.length; j++) {\n      const uri = lines[j].trim();\n      if (!uri || uri.charAt(0) === '#') continue;\n      const url = relativeMediaUrl(uri, base);\n      if (url) sources.push({ height: resolution ? Number(resolution[1]) : 0, url });\n      break;\n    }\n  }\n  // An allowed master can still be played when its variants cannot be exposed individually.\n  return sources.length ? sources : [{ height: variants ? 0 : Number(fallbackHeight) || 0, url: base }];\n}\nasync function resolveSources(parsed, data) {\n  const legacy = legacySources(data);\n  if (legacy.length) return legacy;\n  const result = await request('/video/play_url/' + parsed.id, parsed.clip || {}, '播放地址', true);\n  const master = mediaUrl(result, true);\n  if (!master) fail('E_PARSE', '播放接口未返回有效的站点 HLS 路径');\n  return manifestSources(await readManifest(master), master, data.file.fl_height);\n}\nfunction streamsFor(sources, quality) {\n  const seen = Object.create(null);\n  const unique = sources.filter(source => {\n    if (!source.url || seen[source.url]) return false;\n    seen[source.url] = true; return true;\n  }).sort((a, b) => b.height - a.height);\n  if (!unique.length) fail('E_NOT_FOUND', '当前视频未返回可用的 HLS 播放地址');\n  let selected = 0;\n  if (quality !== 'best') {\n    const requested = Number(quality);\n    const match = unique.findIndex(source => source.height <= requested);\n    selected = match < 0 ? unique.length - 1 : match;\n  }\n  // iDuanJu chooses the first stream as default; it ignores CapyPlayer's isDefault.\n  const ordered = [unique[selected]].concat(unique.filter((_, index) => index !== selected));\n  return ordered.slice(0, 12).map(source => ({\n    name: source.height ? source.height + 'p' : '自动画质',\n    url: source.url, format: 'hls', headers: STREAM_HEADERS\n  }));\n}\n\nexport default {\n  async home() {\n    beginCall();\n    const result = await listVideos('index', 1);\n    return { categories: CATEGORIES, items: result.items };\n  },\n  async browse(args) {\n    beginCall();\n    args = args || {};\n    if (args.section === 'navigation') {\n      // Optional navigation must not occupy the shared runtime while a user opens a video.\n      callDeadline = Math.min(callDeadline, Date.now() + 8000);\n      return browseNavigation(args.refresh === true);\n    }\n    if (args.section && args.section !== 'feed') fail('E_INPUT', '未知的浏览区域');\n    const page = pageNumber(args.page), slug = browseCategory(String(args.id || 'index'));\n    const result = await listVideos(slug, page);\n    result.nextOffset = page + 1;\n    return result;\n  },\n  async category(args) {\n    beginCall();\n    args = args || {};\n    const page = pageNumber(args.page), id = String(args.id || 'index');\n    if (id === 'index') return listVideos('index', page);\n    if (id === 'hot') return listVideos('index', page, 'views');\n    if (id.indexOf('browse:tag:') === 0) return listVideos(browseCategory(id), page);\n    if (id === 'actor') return listVideos(selectedActor(), page);\n    if (id === 'actors') return listActors(page);\n    if (id === 'tag') {\n      const tag = tagValue((host.settings || {}).tag || 'amateur');\n      return listVideos(tag || 'amateur', page);\n    }\n    fail('E_INPUT', '未知的视频分类');\n  },\n  async search(args) {\n    beginCall();\n    args = args || {};\n    const page = pageNumber(args.page), keyword = String(args.keyword || '').trim();\n    if (!keyword) return { items: [], page, hasMore: false };\n    if (/^https?:\\/\\//i.test(keyword) || /^-?\\d+(?:[?#]|$)/.test(keyword)) {\n      const parsed = parseVideo(keyword);\n      if (page > 1) return { items: [], page, hasMore: false };\n      const data = await loadVideo(parsed);\n      return { items: [videoCard(data, parsed.clip, parsed.explicitQuality)], page, hasMore: false };\n    }\n    return listVideos(tagValue(keyword), page);\n  },\n  async detail(args) {\n    beginCall();\n    const id = String(args && args.id || '');\n    const actor = parseActor(id);\n    if (actor) return actorDetail(actor);\n    const parsed = parseVideo(id), data = await loadVideo(parsed), card = videoCard(data, parsed.clip, parsed.explicitQuality);\n    const tags = [], seen = Object.create(null);\n    (Array.isArray(data.tags) ? data.tags : []).forEach(tag => {\n      const name = tag && typeof tag.tg_name === 'string' ? tag.tg_name.trim() : '';\n      if (name && !seen[name] && tags.length < 20) { seen[name] = true; tags.push(name); }\n    });\n    const desc = [field(data.file, 'sf_story'), tags.length ? '标签：' + tags.join('、') : ''].filter(Boolean).join('\\n\\n');\n    return { title: card.title, cover: card.cover || '', year: card.year || '', desc,\n      lines: [{ name: 'Beeg', episodes: [{ id: card.id, name: '播放视频' }] }] };\n  },\n  async play(args) {\n    beginCall();\n    args = args || {};\n    const id = args.episodeId || args.id;\n    if (parseActor(id)) fail('E_INPUT', '请先选择一部演员作品');\n    const parsed = parseVideo(id), data = await loadVideo(parsed);\n    return { streams: streamsFor(await resolveSources(parsed, data), parsed.quality) };\n  }\n};\n"
+ }
+}

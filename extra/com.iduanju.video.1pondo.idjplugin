@@ -1,0 +1,48 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.iduanju.video.1pondo",
+  "name": "一本道",
+  "version": "1.1.5",
+  "author": {
+   "name": "JieBuDiao"
+  },
+  "description": "一本道 1pondo：官方榜单列表、正片在线(missav镜像HLS)+磁力完整版，试看已剔除。",
+  "type": "video",
+  "adult": true,
+  "minAppVersion": "1.0",
+  "entry": "main.js",
+  "homeGroup": {
+   "key": "study2",
+   "label": "学习强国"
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play"
+  ],
+  "permissions": {
+   "cloudflare": true,
+   "http": [
+    "*.1pondo.tv",
+    "missav123.com",
+    "*.surrit.com",
+    "sukebei.nyaa.si"
+   ],
+   "media": [
+    "*.1pondo.tv",
+    "*.surrit.com"
+   ]
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-JtpPkM1AUIXmvTNT7BVnJ9nvsk+XBu1bNQNfGSRMn2E="
+   }
+  }
+ },
+ "files": {
+  "main.js": "// 一本道 1pondo —— 严格按参考文件 1pondo.py (CF id=15 附件) 复现:\n// 官方正片会员鉴权不可用, 参考结论: 正片 = missav123 镜像 /cn/pondo-{MovieID}\n// packed JS 取 surrit uuid(逐段反转) -> c.surrit.com/{uuid}/playlist.m3u8 HLS(上限720p);\n// 磁力 = sukebei.nyaa.si 精确匹配 {MovieID}-1PON, 排除 CARIB, seeders 降序;\n// 官方 SampleFiles 试看剔除, 不冒充正片。列表走官方 /dyn/phpauto/movie_lists/list_{type}_{off}.json\n// (参考 WS MsgID101 的 JSON 兜底同源; 插件沙箱无 WebSocket, 搜索走官方 HTML 页兜底)。\nconst BASE='https://www.1pondo.tv';\nconst MAV='https://missav123.com';\nconst CDN='https://c.surrit.com';\nconst NYAA='https://sukebei.nyaa.si/';\nconst UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';\nconst H={'User-Agent':UA,'Referer':BASE+'/'};\nconst LIMIT=36;\n// 参考 CATS: newest/weekly/monthly/bob/oldest/random/series/year + 分类组 + yearly\nconst CATS=[\n{id:'newest',name:'最新更新',group:'榜单',isHome:true},\n{id:'weekly',name:'周榜',group:'榜单'},\n{id:'monthly',name:'月榜',group:'榜单'},\n{id:'bob',name:'精选合集',group:'榜单'},\n{id:'oldest',name:'最旧',group:'榜单'},\n{id:'yearly',name:'年度榜',group:'榜单'},\n];\nfunction fail(c,m){throw host.error(c,m);}\nfunction log(m){try{host.log('📝 [1pondo] '+String(m).slice(0,480));}catch(_){}}\nfunction txt(s){return String(s||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\\s+/g,' ').trim();}\nasync function get(url,headers){\nconst r=await host.http.get(url,{headers:headers||H,timeout:15000,cloudflare:'auto'});\nlog('GET '+url.slice(0,90)+' -> '+r.status);\nif(r.status===404)fail('E_NOT_FOUND','页面不存在');\nif(r.status<200||r.status>=300)fail('E_HTTP','HTTP '+r.status+' '+url.slice(0,60));\nreturn String(r.body||'');\n}\nasync function jget(url){\nconst body=await get(url);\ntry{return JSON.parse(body);}catch(_){fail('E_PARSE','JSON 解析失败 '+url.slice(0,60));}\n}\nfunction item(x){\nconst mid=String(x.MovieID||'');\nreturn {id:mid,title:String(x.Title||mid).trim().slice(0,80),\ncover:x.ThumbHigh||x.ThumbMed||BASE+'/moviepages/'+mid+'/images/thum_b.jpg',\ncoverHeaders:{Referer:BASE+'/'},\nremarks:String(x.Release||'').slice(0,10)||(x.Duration?Math.floor(x.Duration/60)+'分钟':'')};\n}\nasync function listJson(type,page){\nconst off=(page-1)*50;\nconst name=type==='yearly'?('list_yearly_'+new Date().getFullYear()+'_'+off):('list_'+type+'_'+off);\nconst j=await jget(BASE+'/dyn/phpauto/movie_lists/'+name+'.json');\nconst rows=(j.Rows||[]).filter(x=>x&&x.MovieID);\nconst total=Number(j.TotalRows||0);\nlog('list '+type+' p'+page+' rows='+rows.length+' total='+total);\nif(!rows.length&&page===1)fail('E_PARSE','列表为空 '+type);\nreturn {items:rows.map(item),page,hasMore:total?off+rows.length<total:rows.length>=50};\n}\nfunction vid(raw){const m=/([0-9]{6}_[0-9]+)/.exec(String(raw||''));if(!m)fail('E_PARSE','ID 无效');return m[1];}\nasync function detailJson(id){\nconst d=await jget(BASE+'/dyn/phpauto/movie_details/movie_id/'+id+'.json');\nif(!d||!d.MovieID)fail('E_NOT_FOUND','详情不存在 '+id);\nreturn d;\n}\n// 参考 _mav_uuid: 三种 slug, packed JS 逐段反转拼 uuid\nasync function mavUuid(mid){\nfor(const sl of ['/cn/pondo-'+mid,'/cn/1pondo-'+mid,'/cn/pondo-'+mid.replace('_','-')]){\ntry{\nconst html=await get(MAV+sl,{'User-Agent':UA,'Referer':MAV+'/'});\nconst m=/([a-f0-9]{12})\\|([a-f0-9]{4})\\|([a-f0-9]{4})\\|([a-f0-9]{4})\\|([a-f0-9]{8})/.exec(html);\nif(m){const u=m[5]+'-'+m[4]+'-'+m[3]+'-'+m[2]+'-'+m[1];log('mav uuid '+u);return u;}\nlog('mav no uuid '+sl+' len='+html.length);\n}catch(e){log('mav fail '+sl+' '+((e&&e.code)||e));}\n}\nreturn '';\n}\n// 参考 _mag: nyaa 精确匹配, 排除 CARIB, seeders 降序, 取前4\nasync function magnets(mid){\ntry{\nconst html=await get(NYAA+'?f=0&c=0_0&q='+encodeURIComponent(mid),{'User-Agent':UA});\nconst out=[];\nconst re=/<tr class=\"(?:default|success|danger)\"[^>]*>([\\s\\S]*?)<\\/tr>/g;let row;\nwhile((row=re.exec(html))!==null){\nconst m=/href=\"\\/view\\/(\\d+)\"[^>]*title=\"([^\"]*)\"/.exec(row[1]);\nconst mg=/href=\"(magnet:[^\"]+)\"/.exec(row[1]);\nif(!m||!mg)continue;\nconst ti=txt(m[2]);\nif(/CARIB|Caribbeancom|カリビアン/i.test(ti))continue;\nif(!/1pon|1pondo|一本道/i.test(ti))continue;\nif(ti.indexOf(mid)<0&&ti.indexOf(mid.replace('_','-'))<0)continue;\nconst mu=mg[1].replace(/&amp;/g,'&');\nif(mu.indexOf('btih:')<0)continue;\nconst nd=[];const nre=/<td class=\"text-center\">(\\d+)<\\/td>/g;let n;\nwhile((n=nre.exec(row[1]))!==null)nd.push(Number(n[1]));\nconst sz=/<td class=\"text-center\">([\\d.]+ [KMG]iB)<\\/td>/.exec(row[1]);\nout.push({seed:nd[0]||0,size:sz?sz[1]:'',url:mu});\n}\nout.sort((a,b)=>b.seed-a.seed);\nlog('magnet '+mid+' '+out.length);\nreturn out.slice(0,4);\n}catch(e){log('magnet fail '+((e&&e.code)||e));return [];}\n}\nexport default {\nasync home(){const f=await listJson('newest',1);return{categories:CATS,items:f.items,hasMore:f.hasMore};},\nasync category(a){const id=String(a&&a.id||'newest');const page=Math.max(1,Number(a&&a.page||1));\nif(!CATS.some(c=>c.id===id))fail('E_PARSE','分类无效 '+id);\nreturn listJson(id,page);},\nasync search(a){const kw=txt(a&&a.keyword);const page=Math.max(1,Number(a&&a.page||1));\nif(!kw)return{items:[],page:1,hasMore:false};\n// 参考走 WS MsgID100 FTS; 沙箱无 WebSocket, 用官方搜索页兜底解析 moviepages\nconst html=await get(BASE+'/search/'+encodeURIComponent(kw)+'/'+page+'.html');\nif(/restricted-access|Access Unavailable/.test(html))fail('E_GEO','一本道当前地区受限');\nconst items=[],seen=new Set();const re=/moviepages\\/([0-9]{6}_[0-9]+)\\//g;let m;\nwhile((m=re.exec(html))!==null){if(seen.has(m[1]))continue;seen.add(m[1]);\nitems.push({id:m[1],title:m[1],remarks:m[1],cover:BASE+'/moviepages/'+m[1]+'/images/str.jpg',coverHeaders:{Referer:BASE+'/'}});}\nlog('search '+kw+' '+items.length);\nreturn{items,page,hasMore:items.length>=LIMIT};},\nasync detail(a){const id=vid(a&&a.id);const d=await detailJson(id);\nconst mg=await magnets(id);\nlet desc=String(d.Desc||'').slice(0,600);\nif(mg.length)desc+='\\n\\n'+mg.map(x=>(x.size?x.size+' ':'')+'S'+x.seed+' '+x.url).join('\\n');\nconst dur=Number(d.Duration||0);\nreturn{id,title:String(d.Title||id).trim(),\ncover:d.ThumbHigh||d.ThumbMed||BASE+'/moviepages/'+id+'/images/str.jpg',\ncoverHeaders:{Referer:BASE+'/'},desc,actors:d.ActressesJa||(d.Actor?[d.Actor]:[]),\ntags:d.UCNAME||[],year:String(d.Release||'').slice(0,4),totalEps:1,\nlines:[{name:'正片',episodes:[{id,name:'正片'+(dur?' · '+Math.floor(dur/60)+'分钟':''),duration:dur}]}]};},\nasync play(a){const id=vid((a&&a.episodeId)||(a&&a.id));\nconst uu=await mavUuid(id);\nif(!uu)fail('E_NOT_FOUND','正片镜像未找到(参考路线 missav123 无此片), 可用详情页磁力下载完整版');\nconst url=CDN+'/'+uu+'/playlist.m3u8';\n// 探活主清单(参考 localProxy 选最高码率子清单; 宿主播放器自选码率, 直给主清单)\ntry{const r=await host.http.get(url,{headers:{'User-Agent':UA,'Referer':MAV+'/'},timeout:10000,cloudflare:'auto'});\nlog('play playlist -> '+r.status+' len='+String(r.body||'').length);\nif(r.status>=400)fail('E_HTTP','正片清单 HTTP '+r.status);\n}catch(e){if(e&&e.code)throw e;log('play probe fail '+e);}\nreturn{streams:[{name:'正片 720p',url,format:'hls',headers:{'User-Agent':UA,'Referer':MAV+'/','Origin':MAV}}]};\n}\n};\n"
+ }
+}
